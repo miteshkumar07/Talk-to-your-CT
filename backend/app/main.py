@@ -69,11 +69,19 @@ def session_status(session_id: str) -> dict:
         completed.append("report")
     if len(completed) == 3:
         completed.append("ready")
+    summary = None
+    timings_path = d / "timings.json"
+    if timings_path.exists():
+        stages = json.loads(timings_path.read_text()).get("stages", {})
+        parts = [f"{k}: {v['wall_s']}s" for k, v in stages.items() if isinstance(v, dict) and "wall_s" in v]
+        if parts:
+            summary = "Timings — " + " · ".join(parts)
     return {
         "session_id": session_id,
         "has_ct": (d / "ct.nii.gz").exists(),
         "has_seg": (d / "seg.nii.gz").exists(),
         "completed_stages": completed,
+        "summary": summary,
     }
 
 

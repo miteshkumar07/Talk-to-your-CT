@@ -296,6 +296,26 @@ function renderReport(reportData, metaLabel = "") {
     return;
   }
 
+  // Section-tagged sentence list from report_sentences.json
+  if (Array.isArray(reportData)) {
+    let lastSec = null;
+    for (const item of reportData) {
+      if (item.section !== lastSec) {
+        lastSec = item.section;
+        const h = document.createElement("div");
+        h.className = "report-section-title";
+        h.textContent = lastSec;
+        body.appendChild(h);
+      }
+      const p = document.createElement("p");
+      p.className = "report-text";
+      p.innerHTML = `<strong>[${item.id}]</strong> `;
+      p.appendChild(document.createTextNode(item.text));
+      body.appendChild(p);
+    }
+    return;
+  }
+
   // Structured sections { chest, abdomen, pelvis }
   for (const [sec, text] of Object.entries(reportData)) {
     if (!text || !String(text).trim()) continue;
@@ -388,7 +408,7 @@ async function loadSession(sessionId) {
     state.activeRegion = null;
     state.regionChanged = false;
     setOrgansMap(organs);
-    renderReport(report ? (report.sections || report.text || report) : null, sessionId);
+    renderReport(report ? (report.sentences || report.sections || report.text || report) : null, sessionId);
 
     const [minHU, maxHU] = HU_WINDOWS[el("windowPreset").value] || HU_WINDOWS.soft;
     const vols = [

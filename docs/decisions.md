@@ -33,3 +33,25 @@ Each stage ran in a separate subprocess (`scripts/benchmark.py`, output in `data
    - Benchmark confirms this keeps same-region follow-up turns fast (~3.0s, 3.24 GB MLX peak) while region-switch vision turns remain interactive (~5.2s for 4 slices, 4.55 GB MLX peak).
 3. **Safety observation from P0 sample output:** Unprompted MedGemma used the word `"harmless"` for a renal cyst — confirming that strict wording guardrails (`docs/safety_rules.md`) are required in P3.
 4. **Telemetry note:** `~/.totalsegmentator/config.json` currently has `"send_usage_stats": true`; set to `false` to enforce zero telemetry.
+
+---
+
+## 2026-11-20 — Phase 1 (Lightweight CT Preprocessing, Session Store, Report Extraction)
+
+### Fact-Checked Preprocessing Scope
+- Verified in installed `TotalSegmentator==2.18.0` (`nnunet.py`) and `@niivue/niivue==0.69.0` (`index.d.ts`) that both handle spacing resampling and HU windowing internally.
+- Therefore `backend/app/ct/preprocess.py` deliberately skips resampling and HU normalization, performing only:
+  1. 3D shape, positive spacing, finite-value, and HU range sanity checks (catches shifted/broken unseen clinical CTs early).
+  2. One-time canonicalization to `RAS` (`nibabel.as_closest_canonical`) so `ct.nii.gz`, `seg.nii.gz`, `organ_index.py`, NiiVue clicks, and MedGemma ROI slices share one consistent grid.
+  3. Safe `float32 -> int16` storage (never allocates `float64`).
+- HU windowing and ROI cropping happen only dynamically in NiiVue display and when extracting ROI slices for MedGemma on region change.
+
+### Measured Phase 1 Timings (3 AMOS cases via `tests/test_p1_pipeline.py`)
+| Case | Shape | Spacing (mm) | Orientation | Preprocess (s) | Sentences |
+|---|---|---|---|---:|---|
+| `amos_0155` | 512×512×131 | 0.866×0.866×5.0 | `LAS -> RAS` | **0.653** | 21 (9 chest, 7 abdomen, 5 pelvis) |
+| `amos_0001` | 768×768×90 | 0.570×0.570×5.0 | `LAS -> RAS` | **1.080** | 11 (7 abdomen, 4 pelvis) |
+| `amos_0004` | 512×512×78 | 0.782×0.782×5.0 | `LAS -> RAS` | **0.364** | 10 (9 abdomen, 1 pelvis) |
+
+- Visual orientation sanity PNGs (`data/processed/p1_sanity/*_orientation.png`) verified anatomically: liver on viewer's left (`R`), spine posterior (`P`), superior on top (`S`).
+
