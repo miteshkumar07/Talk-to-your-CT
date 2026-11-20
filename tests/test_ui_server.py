@@ -1,0 +1,43 @@
+"""Smoke test for the local UI & NiiVue static server."""
+
+from fastapi.testclient import TestClient
+
+from backend.app.main import app
+
+
+def run() -> None:
+    client = TestClient(app)
+
+    r_health = client.get("/api/health")
+    assert r_health.status_code == 200
+    assert r_health.json()["niivue_installed"] is True
+
+    r_index = client.get("/")
+    assert r_index.status_code == 200
+    assert "/vendor/niivue/niivue.umd.js" in r_index.text
+
+    r_nv = client.get("/vendor/niivue/niivue.umd.js")
+    assert r_nv.status_code == 200
+    assert len(r_nv.content) > 500_000
+
+    r_sessions = client.get("/api/sessions")
+    assert r_sessions.status_code == 200
+    assert "sessions" in r_sessions.json()
+
+    r_bad = client.get("/api/sessions/..%2Fclinical_private/status")
+    assert r_bad.status_code in (400, 404)
+
+    r_demo = client.get("/api/demo/amos_0155/meta")
+    assert r_demo.status_code == 200
+    meta = r_demo.json()
+    assert len(meta["organs"]) == 15
+    assert set(meta["report_sections"].keys()) == {"chest", "abdomen", "pelvis"}
+
+    print(
+        f"UI server smoke test OK: NiiVue={len(r_nv.content)//1024} KB, "
+        f"demo_organs={len(meta['organs'])}, report_sections={list(meta['report_sections'].keys())}"
+    )
+
+
+if __name__ == "__main__":
+    run()

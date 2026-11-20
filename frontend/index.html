@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talk to Your CT</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>Talk to Your CT</h1>
+        <p class="subtitle">Local anatomy-grounded radiology report explorer</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <select id="sessionSelect" title="Select a processed session">
+        <option value="">No saved sessions yet</option>
+      </select>
+      <button id="loadDemoBtn" class="btn btn-primary" type="button">Load AMOS 0155 Demo</button>
+      <button id="openUploadBtn" class="btn btn-secondary" type="button">Open Local CT / Report</button>
+      <span id="backendBadge" class="badge badge-muted">Connecting...</span>
+    </div>
+  </header>
+
+  <!-- Collapsible local file / upload drawer -->
+  <section id="uploadDrawer" class="upload-drawer hidden">
+    <div class="upload-grid">
+      <label class="file-field">
+        <span>CT Volume (.nii / .nii.gz)</span>
+        <input id="ctFileInput" type="file" accept=".nii,.nii.gz,.gz" />
+      </label>
+      <label class="file-field">
+        <span>Organ Mask (.nii / .nii.gz, optional)</span>
+        <input id="segFileInput" type="file" accept=".nii,.nii.gz,.gz" />
+      </label>
+      <label class="file-field">
+        <span>Report (.txt, optional)</span>
+        <input id="reportFileInput" type="file" accept=".txt,.json" />
+      </label>
+      <div class="upload-actions">
+        <button id="loadLocalBtn" class="btn btn-primary" type="button">Load into Viewer</button>
+        <button id="closeUploadBtn" class="btn btn-ghost" type="button">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 2-column workspace -->
+  <main class="workspace">
+    <!-- Left: NiiVue CT Viewer -->
+    <section class="viewer-panel">
+      <div class="viewer-toolbar">
+        <div class="tool-group" role="group" aria-label="Slice view mode">
+          <button class="chip active" data-slice="multiplanar" type="button">Multiplanar + 3D</button>
+          <button class="chip" data-slice="axial" type="button">Axial</button>
+          <button class="chip" data-slice="coronal" type="button">Coronal</button>
+          <button class="chip" data-slice="sagittal" type="button">Sagittal</button>
+          <button class="chip" data-slice="render" type="button">3D</button>
+        </div>
+
+        <div class="tool-group">
+          <label class="inline-label" for="windowPreset">HU Window</label>
+          <select id="windowPreset">
+            <option value="soft" selected>Soft Tissue (40 / 400)</option>
+            <option value="abdomen">Abdomen (60 / 360)</option>
+            <option value="lung">Lung (-600 / 1500)</option>
+            <option value="bone">Bone (400 / 1800)</option>
+          </select>
+
+          <label class="inline-label" for="maskOpacity">Mask</label>
+          <input id="maskOpacity" type="range" min="0" max="1" step="0.05" value="0.45" />
+
+          <button id="resetViewBtn" class="chip" type="button">Reset View</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="glCanvas"></canvas>
+        <div id="viewerEmpty" class="viewer-empty">
+          <p><strong>No CT loaded yet.</strong></p>
+          <p>Click <em>Load AMOS 0155 Demo</em> above or drag &amp; drop a <code>.nii.gz</code> scan here.</p>
+        </div>
+        <div id="focusBanner" class="focus-banner hidden"></div>
+      </div>
+
+      <div class="viewer-statusbar">
+        <span id="locCoords">Voxel: — | mm: —</span>
+        <span id="locOrgan" class="loc-organ">Hover/click CT to inspect anatomy</span>
+        <span class="nav-disclaimer">Organ highlight for navigation — not a lesion outline</span>
+      </div>
+    </section>
+
+    <!-- Right: Progress, Organs, Report, Chat -->
+    <aside class="side-panel">
+      <!-- Pipeline & Multimodal Routing Status -->
+      <section class="card status-card">
+        <div class="card-head">
+          <h2>Pipeline &amp; Routing Status</h2>
+          <span id="regionRouteBadge" class="badge badge-info">No region selected</span>
+        </div>
+        <ol class="stage-steps" id="stageSteps">
+          <li data-stage="preprocess">Preprocess</li>
+          <li data-stage="segment">Segment</li>
+          <li data-stage="report">Report</li>
+          <li data-stage="ready">Ready</li>
+        </ol>
+        <div id="timingsLine" class="muted-small">Interactive preview mode — P1–P3 pipeline stages will light up here as built.</div>
+      </section>
+
+      <!-- Organs list (click to highlight & jump) -->
+      <section class="card organs-card">
+        <div class="card-head">
+          <h2>Segmented Organs</h2>
+          <button id="clearOrganBtn" class="btn-link" type="button">Show all</button>
+        </div>
+        <div id="organChips" class="organ-chips">
+          <span class="muted-small">Load a scan with a mask to browse organs.</span>
+        </div>
+      </section>
+
+      <!-- Report Sections -->
+      <section class="card report-card">
+        <div class="card-head">
+          <h2>Radiology Report</h2>
+          <span id="reportMeta" class="muted-small">—</span>
+        </div>
+        <div id="reportBody" class="report-body">
+          <p class="muted-small">No report loaded.</p>
+        </div>
+      </section>
+
+      <!-- Chat Panel -->
+      <section class="card chat-card">
+        <div class="card-head">
+          <h2>Ask About This Report</h2>
+          <span id="chatModeHint" class="muted-small">Text + region-change vision</span>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+          <div class="msg msg-system">
+            Load a scan and ask about any finding or organ. CT ROI slices are only sent to MedGemma when you switch to a new selected region.
+          </div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input
+            id="chatInput"
+            type="text"
+            placeholder="e.g. What does the right kidney finding mean?"
+            autocomplete="off"
+          />
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Educational prototype — not a diagnostic or treatment tool.</span>
+    <span>Fully local · MacBook Air M5 16 GB · NiiVue</span>
+  </footer>
+
+  <!-- Local vendored NiiVue (zero CDN requests) -->
+  <script src="/vendor/niivue/niivue.umd.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

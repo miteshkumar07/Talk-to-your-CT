@@ -1,0 +1,9 @@
+{
+  "name": "talk-to-your-ct-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plain HTML/JS/CSS + NiiVue local viewer for Talk to Your CT",
+  "dependencies": {
+    "@niivue/niivue": "0.69.0"
+  }
+}
