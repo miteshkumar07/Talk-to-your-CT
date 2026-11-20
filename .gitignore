@@ -1,0 +1,11 @@
+data/
+models/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+plan.md
+Course intro.pdf
+presentations/
+notebooks/
