@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import json
 import tempfile
+import textwrap
 from pathlib import Path
 
 import nibabel as nib
 import numpy as np
-import pymupdf
 
 from backend.app.ct.preprocess import preprocess_ct, save_orientation_preview
 from backend.app.report.extract import extract_report_text
@@ -39,6 +39,19 @@ def _load_amos_cases(case_ids: list[str]) -> list[tuple[str, Path, dict]]:
     return [(cid, found[cid][0], found[cid][1]) for cid in case_ids]
 
 
+def write_pdf(path: Path, text: str) -> None:
+    """A plain one-page PDF, lines wrapped at 90 characters (matplotlib, so no extra package is needed)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    from matplotlib.figure import Figure
+    lines = [w for ln in text.split("\n") for w in (textwrap.wrap(ln, 90) or [""])]
+    fig = Figure(figsize=(8.3, 11.7))
+    for i, ln in enumerate(lines):
+        fig.text(0.08, 0.95 - i * 0.018, ln, fontsize=9)
+    with matplotlib.rc_context({"pdf.fonttype": 42}):
+        fig.savefig(path, format="pdf")
+
+
 def test_pdf_and_sentence_splitter() -> None:
     sample_txt = (
         "CHEST:\n"
@@ -51,11 +64,7 @@ def test_pdf_and_sentence_splitter() -> None:
     )
     with tempfile.TemporaryDirectory() as tmp:
         pdf_path = Path(tmp) / "sample_report.pdf"
-        doc = pymupdf.open()
-        page = doc.new_page()
-        page.insert_textbox(pymupdf.Rect(50, 50, 550, 750), sample_txt)
-        doc.save(str(pdf_path))
-        doc.close()
+        write_pdf(pdf_path, sample_txt)
 
         extracted = extract_report_text(pdf_path)
         sents = split_report_sentences(extracted)
@@ -101,7 +110,8 @@ def test_three_amos_sessions() -> None:
         sents = store.read_json(cid, "report_sentences.json")
         timings = store.read_json(cid, "timings.json")
         assert len(sents) > 0
-        assert "preprocess" in timings["stages"] and "report_extract" in timings["stages"]
+        assert {"preprocess", "segment", "organ_index", "report_extract"} <= set(timings["stages"])
+        assert store.file_path(cid, "seg.nii.gz").exists() and summary["num_organs"] > 0
 
         print(
             f"[{cid}] {prep['orig_orientation']}->{prep['orientation']} | "

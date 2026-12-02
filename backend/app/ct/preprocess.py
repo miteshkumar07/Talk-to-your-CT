@@ -38,6 +38,41 @@ class PreprocessReport:
         return asdict(self)
 
 
+CT_UNREADABLE = "The CT file could not be read. Please choose a NIfTI file (.nii or .nii.gz) with one 3D scan."
+
+
+def is_gzip(path: str | Path) -> bool:
+    """True when the content is gzip, whatever the file name says."""
+    with Path(path).open("rb") as f:
+        return f.read(2) == b"\x1f\x8b"
+
+
+def check_ct_file(path: str | Path) -> None:
+    """Read an uploaded CT completely; raise ValueError with a plain message when the pipeline could not use it."""
+    try:
+        img = nib.load(str(path))
+        shape, affine, kind = img.shape, img.affine, img.get_data_dtype().kind
+        spacing = nib.affines.voxel_sizes(affine)
+    except Exception:
+        raise ValueError(CT_UNREADABLE) from None
+    if len(shape) != 3:
+        raise ValueError(f"This file does not hold one 3D scan (it has {len(shape)} dimensions). "
+                         "Please choose a NIfTI file with one 3D scan.")
+    small, middle, large = sorted(shape)
+    if small < 5 or middle < 32 or large > 2048 or small * middle * large > 1_000_000_000:
+        raise ValueError(f"The size of this scan ({' x '.join(map(str, shape))}) does not look like a 3D CT. "
+                         "Please choose another file.")
+    if kind not in "iuf" or not np.all(np.isfinite(affine)) or not np.all(spacing > 0) or abs(np.linalg.det(affine)) < 1e-9:
+        raise ValueError(CT_UNREADABLE)
+    try:
+        data = img.dataobj.get_unscaled()  # the stored numbers: no float64 copy of the whole scan
+        low, high = np.nanmin(data), np.nanmax(data)
+    except Exception:  # cut off or damaged
+        raise ValueError("The CT file is damaged or not complete. Please export or download it again.") from None
+    if not low < high:  # also when every value is NaN
+        raise ValueError("The CT file holds no picture: every point has the same value. Please choose another file.")
+
+
 def preprocess_ct(in_path: str | Path, out_path: str | Path) -> PreprocessReport:
     """Validate, canonicalize to RAS, cast to int16, and save a NIfTI CT volume."""
     src = Path(in_path)
@@ -57,7 +92,8 @@ def preprocess_ct(in_path: str | Path, out_path: str | Path) -> PreprocessReport
     if tuple(orient) != ("R", "A", "S"):
         raise ValueError(f"Failed to canonicalize CT to RAS, got {orient}")
 
-    spacing = [round(float(z), 4) for z in canon.header.get_zooms()[:3]]
+    # from the affine, like everything else here (an unusual header can have other numbers in pixdim)
+    spacing = [round(float(z), 4) for z in nib.affines.voxel_sizes(canon.affine)]
     if any(s <= 0 or not np.isfinite(s) for s in spacing):
         raise ValueError(f"Invalid voxel spacing: {spacing}")
 
@@ -96,7 +132,16 @@ def preprocess_ct(in_path: str | Path, out_path: str | Path) -> PreprocessReport
     hdr.set_slope_inter(1.0, 0.0)
 
     dst.parent.mkdir(parents=True, exist_ok=True)
-    nib.save(nib.Nifti1Image(data_i16, canon.affine, hdr), str(dst))
+    out = nib.Nifti1Image(data_i16, canon.affine, hdr)
+    # A NIfTI header holds the position twice, and the two can differ. nibabel reads the sform first, NiiVue the one
+    # with the higher code. Write both from the same affine with the same code, so the viewer and the masks agree.
+    code = int(hdr["sform_code"]) or int(hdr["qform_code"]) or 1
+    out.set_sform(canon.affine, code)
+    out.set_qform(canon.affine, code)
+    if not np.allclose(out.header.get_qform(), canon.affine, atol=0.01):  # a qform cannot hold a sheared (tilted) grid
+        out.header["qform_code"] = 0  # "unknown": every reader then uses the sform
+        warnings.append("The scan grid is sheared; its position is saved in the sform only")
+    nib.save(out, str(dst))
 
     return PreprocessReport(
         input_path=str(src),

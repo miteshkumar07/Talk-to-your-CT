@@ -1,7 +1,7 @@
-"""Phase 0 benchmark: TotalSegmentator and MedGemma 1.5 4B (4-bit MLX) in isolated subprocesses.
+"""Speed and memory benchmark: TotalSegmentator and MedGemma 1.5 4B (4-bit MLX) in isolated subprocesses.
 
 Never loads TotalSegmentator and MedGemma in the same process (16 GB unified memory limit).
-Verified against installed TotalSegmentator 2.18.0 and mlx-vlm 0.7.11.
+Written for TotalSegmentator 2.18.0 and mlx-vlm 0.7.11.
 """
 
 from __future__ import annotations
