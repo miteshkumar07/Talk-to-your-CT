@@ -4,57 +4,68 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Talk to Your CT</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-dot"></span>
-      <div>
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <circle cx="16" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55" />
+        <circle cx="16" cy="16" r="2.4" fill="currentColor" />
+      </svg>
+      <div class="brand-text">
         <h1>Talk to Your CT</h1>
-        <p class="subtitle">Local anatomy-grounded radiology report explorer</p>
+        <p class="subtitle">Your scan and report, explained in plain words</p>
       </div>
     </div>
 
     <div class="topbar-controls">
-      <select id="sessionSelect" title="Select a processed session">
-        <option value="">No saved sessions yet</option>
-      </select>
-      <button id="loadDemoBtn" class="btn btn-primary" type="button">Load AMOS 0155 Demo</button>
-      <button id="openUploadBtn" class="btn btn-secondary" type="button">Open Local CT / Report</button>
-      <span id="backendBadge" class="badge badge-muted">Connecting...</span>
+      <label class="select-wrap" title="Open a scan you processed before">
+        <span class="sr-only">Saved scans</span>
+        <select id="sessionSelect">
+          <option value="">No saved scans yet</option>
+        </select>
+      </label>
+      <button id="loadDemoBtn" class="btn btn-quiet" type="button">Try the demo scan</button>
+      <button id="openUploadBtn" class="btn btn-primary" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        New scan
+      </button>
+      <span id="backendBadge" class="badge badge-muted">Connecting…</span>
     </div>
   </header>
 
-  <!-- Collapsible local file / upload drawer -->
+  <!-- New scan: upload CT + report, the whole pipeline runs on this Mac -->
   <section id="uploadDrawer" class="upload-drawer hidden">
-    <div class="upload-grid">
+    <div class="upload-inner">
+      <div class="upload-intro">
+        <h2>Open a new scan</h2>
+        <p>Choose the CT and its radiology report. Everything is processed on this Mac — nothing leaves it.</p>
+      </div>
       <label class="file-field">
-        <span>CT Volume (.nii / .nii.gz)</span>
+        <span class="file-title">CT scan</span>
+        <span class="file-hint">.nii or .nii.gz</span>
         <input id="ctFileInput" type="file" accept=".nii,.nii.gz,.gz" />
       </label>
       <label class="file-field">
-        <span>Organ Mask (.nii / .nii.gz, optional)</span>
-        <input id="segFileInput" type="file" accept=".nii,.nii.gz,.gz" />
-      </label>
-      <label class="file-field">
-        <span>Report (.txt, optional)</span>
-        <input id="reportFileInput" type="file" accept=".txt,.json" />
+        <span class="file-title">Radiology report</span>
+        <span class="file-hint">.txt, .pdf or .json</span>
+        <input id="reportFileInput" type="file" accept=".txt,.pdf,.json,.md" />
       </label>
       <div class="upload-actions">
-        <button id="loadLocalBtn" class="btn btn-primary" type="button">Load into Viewer</button>
-        <button id="closeUploadBtn" class="btn btn-ghost" type="button">Close</button>
+        <button id="processBtn" class="btn btn-primary" type="button">Process scan</button>
+        <button id="closeUploadBtn" class="btn btn-quiet" type="button">Cancel</button>
       </div>
     </div>
   </section>
 
-  <!-- Main 2-column workspace -->
   <main class="workspace">
-    <!-- Left: NiiVue CT Viewer -->
-    <section class="viewer-panel">
+    <!-- Left: the scan -->
+    <section class="viewer-panel" aria-label="CT viewer">
       <div class="viewer-toolbar">
-        <div class="tool-group" role="group" aria-label="Slice view mode">
-          <button class="chip active" data-slice="multiplanar" type="button">Multiplanar + 3D</button>
+        <div class="segmented" role="group" aria-label="View">
+          <button class="chip active" data-slice="multiplanar" type="button">All views</button>
           <button class="chip" data-slice="axial" type="button">Axial</button>
           <button class="chip" data-slice="coronal" type="button">Coronal</button>
           <button class="chip" data-slice="sagittal" type="button">Sagittal</button>
@@ -62,107 +73,103 @@
         </div>
 
         <div class="tool-group">
-          <label class="inline-label" for="windowPreset">HU Window</label>
-          <select id="windowPreset">
-            <option value="soft" selected>Soft Tissue (40 / 400)</option>
-            <option value="abdomen">Abdomen (60 / 360)</option>
-            <option value="lung">Lung (-600 / 1500)</option>
-            <option value="bone">Bone (400 / 1800)</option>
+          <label class="tool-label" for="windowPreset">Contrast</label>
+          <select id="windowPreset" class="dark-select">
+            <option value="soft" selected>Soft tissue</option>
+            <option value="abdomen">Abdomen</option>
+            <option value="lung">Lung</option>
+            <option value="bone">Bone</option>
           </select>
-
-          <label class="inline-label" for="maskOpacity">Mask</label>
+          <label class="tool-label" for="maskOpacity">Colours</label>
           <input id="maskOpacity" type="range" min="0" max="1" step="0.05" value="0.45" />
-
-          <button id="resetViewBtn" class="chip" type="button">Reset View</button>
+          <button id="resetViewBtn" class="chip chip-outline" type="button" title="All organs, no spots, no zoom">Reset</button>
         </div>
       </div>
 
       <div class="canvas-wrap">
         <canvas id="glCanvas"></canvas>
         <div id="viewerEmpty" class="viewer-empty">
-          <p><strong>No CT loaded yet.</strong></p>
-          <p>Click <em>Load AMOS 0155 Demo</em> above or drag &amp; drop a <code>.nii.gz</code> scan here.</p>
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="32" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5" />
+            <circle cx="32" cy="32" r="4" fill="currentColor" />
+          </svg>
+          <h2>No scan open</h2>
+          <p>Open a saved scan, start a <em>New scan</em>, or <em>Try the demo scan</em> to see how it works.</p>
         </div>
         <div id="focusBanner" class="focus-banner hidden"></div>
+        <div id="pipelinePanel" class="pipeline-panel hidden">
+          <div class="pipeline-head">
+            <h3 id="pipelineTitle">Processing new scan</h3>
+            <span id="pipelineTotal" class="pipeline-total">0.0 s</span>
+          </div>
+          <ol id="pipelineSteps" class="pipeline-steps"></ol>
+          <p id="pipelineNote" class="pipeline-note">Runs entirely on this Mac. Nothing is uploaded to the internet.</p>
+          <button id="pipelineCloseBtn" class="btn btn-quiet hidden" type="button">Close</button>
+        </div>
       </div>
 
       <div class="viewer-statusbar">
-        <span id="locCoords">Voxel: — | mm: —</span>
-        <span id="locOrgan" class="loc-organ">Hover/click CT to inspect anatomy</span>
-        <span class="nav-disclaimer">Organ highlight for navigation — not a lesion outline</span>
+        <span id="locCoords" class="mono"></span>
+        <span id="locOrgan" class="loc-organ">Point at the scan to see what is there</span>
+        <span class="nav-disclaimer">Colours are drawn by a computer program and can be wrong</span>
       </div>
     </section>
 
-    <!-- Right: Progress, Organs, Report, Chat -->
+    <!-- Right: summary, report, chat -->
     <aside class="side-panel">
-      <!-- Pipeline & Multimodal Routing Status -->
-      <section class="card status-card">
-        <div class="card-head">
-          <h2>Pipeline &amp; Routing Status</h2>
-          <span id="regionRouteBadge" class="badge badge-info">No region selected</span>
+      <details class="card fold-card summary-card">
+        <summary class="card-head">
+          <span class="card-kicker">Summary</span>
+          <h2>What your report says</h2>
+          <span id="summaryMeta" class="card-meta"></span>
+          <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </summary>
+        <div id="summaryBody" class="summary-body">
+          <p class="muted-small">Open a scan with a report to see a plain-language summary.</p>
         </div>
-        <ol class="stage-steps" id="stageSteps">
-          <li data-stage="preprocess">Preprocess</li>
-          <li data-stage="segment">Segment</li>
-          <li data-stage="report">Report</li>
-          <li data-stage="ready">Ready</li>
-        </ol>
-        <div id="timingsLine" class="muted-small">Interactive preview mode — P1–P3 pipeline stages will light up here as built.</div>
-      </section>
+        <p class="card-note">Written by a local AI from your report. It can leave things out — your doctor will tell you what it means for you.</p>
+      </details>
 
-      <!-- Organs list (click to highlight & jump) -->
-      <section class="card organs-card">
-        <div class="card-head">
-          <h2>Segmented Organs</h2>
-          <button id="clearOrganBtn" class="btn-link" type="button">Show all</button>
-        </div>
-        <div id="organChips" class="organ-chips">
-          <span class="muted-small">Load a scan with a mask to browse organs.</span>
-        </div>
-      </section>
-
-      <!-- Report Sections -->
-      <section class="card report-card">
-        <div class="card-head">
-          <h2>Radiology Report</h2>
-          <span id="reportMeta" class="muted-small">—</span>
-        </div>
+      <details class="card fold-card report-card">
+        <summary class="card-head">
+          <span class="card-kicker">Original</span>
+          <h2>Radiology report</h2>
+          <span id="reportMeta" class="card-meta"></span>
+          <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </summary>
         <div id="reportBody" class="report-body">
-          <p class="muted-small">No report loaded.</p>
+          <p class="muted-small">No report open.</p>
         </div>
-      </section>
+      </details>
 
-      <!-- Chat Panel -->
       <section class="card chat-card">
-        <div class="card-head">
-          <h2>Ask About This Report</h2>
-          <span id="chatModeHint" class="muted-small">Text + region-change vision</span>
+        <div class="card-head chat-head">
+          <span class="card-kicker">Ask</span>
+          <h2>Questions about your report</h2>
+          <span id="chatModeHint" class="card-meta">MedGemma · on this Mac</span>
         </div>
         <div id="chatMessages" class="chat-messages">
-          <div class="msg msg-system">
-            Load a scan and ask about any finding or organ. CT ROI slices are only sent to MedGemma when you switch to a new selected region.
-          </div>
+          <div class="msg msg-system">Open a scan, then ask about any finding or organ. Answers come only from your report.</div>
         </div>
+        <div id="chatSuggestions" class="chat-suggestions" aria-label="Example questions"></div>
         <form id="chatForm" class="chat-form">
-          <input
-            id="chatInput"
-            type="text"
-            placeholder="e.g. What does the right kidney finding mean?"
-            autocomplete="off"
-          />
-          <button class="btn btn-primary" type="submit">Send</button>
+          <input id="chatInput" type="text" placeholder="Ask about your report…" autocomplete="off" />
+          <button class="btn btn-primary btn-send" type="submit" aria-label="Send">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
         </form>
       </section>
     </aside>
   </main>
 
   <footer class="footer">
-    <span>Educational prototype — not a diagnostic or treatment tool.</span>
-    <span>Fully local · MacBook Air M5 16 GB · NiiVue</span>
+    <span>Educational prototype, not a diagnostic or treatment tool. Please discuss your results with your doctor.</span>
+    <span class="footer-local"><span class="dot-ok"></span>Runs fully on this Mac · no internet</span>
   </footer>
 
   <!-- Local vendored NiiVue (zero CDN requests) -->
   <script src="/vendor/niivue/niivue.umd.js"></script>
-  <script src="/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
