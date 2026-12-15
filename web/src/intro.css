@@ -1,0 +1,95 @@
+/* Welcome intro (Intro.tsx), shown over the app on page load. */
+.intro-splash {
+  --glow: 125, 226, 184;
+  position: fixed; inset: 0; z-index: 100; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, #10201c 0%, #070a0b 55%, #050607 100%);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease), filter 0.75s var(--ease);
+}
+.intro-splash.tod-morning { background: radial-gradient(120% 80% at 50% 0%, #1d2a26 0%, #0b1012 55%, #06080a 100%); --glow: 240, 214, 160; }
+.intro-splash.tod-afternoon { background: radial-gradient(120% 80% at 50% 0%, #15302a 0%, #081012 55%, #050708 100%); }
+.intro-splash.tod-night { background: radial-gradient(120% 80% at 50% 0%, #0b1416 0%, #050708 60%, #030404 100%); --glow: 170, 200, 255; }
+.intro-splash.is-leaving { opacity: 0; transform: scale(1.06); filter: blur(6px); pointer-events: none; }
+
+.i-sky { position: absolute; inset: 0; }
+.i-orb {
+  position: absolute; right: 7%; top: 20%; width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--glow), 0.55) 0%, rgba(var(--glow), 0.16) 38%, transparent 70%);
+  filter: blur(4px); animation: i-orb 3.5s var(--ease) both;
+}
+.i-orb::after {
+  content: ""; position: absolute; inset: 37%; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, rgba(var(--glow), 0.9) 55%, rgba(var(--glow), 0) 72%);
+}
+@keyframes i-orb { from { opacity: 0; transform: translateY(40px) scale(0.85); } }
+.i-speck, .i-plus { position: absolute; top: -20px; opacity: 0; animation: i-fall linear infinite; }
+.i-speck { border-radius: 50%; background: rgba(255, 255, 255, 0.5); transform-origin: center; scale: 0.45; }
+.i-plus {
+  background:
+    linear-gradient(rgba(var(--glow), 0.8), rgba(var(--glow), 0.8)) center / 100% 2px no-repeat,
+    linear-gradient(rgba(var(--glow), 0.8), rgba(var(--glow), 0.8)) center / 2px 100% no-repeat;
+}
+@keyframes i-fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translate(40px, 105vh) rotate(180deg); opacity: 0.25; }
+}
+
+.i-copy { position: absolute; left: 0; right: 0; top: 12vh; z-index: 2; text-align: center; }
+.i-hello {
+  margin: 0 0 18px; color: rgba(var(--glow), 0.95); font: 500 12px var(--mono); letter-spacing: 0.32em; text-transform: uppercase;
+  animation: i-up 0.8s var(--ease) 0.25s both;
+}
+.i-title { margin: 0; font: 400 clamp(56px, 8.5vw, 128px)/0.95 var(--serif); letter-spacing: -0.015em; color: var(--text); }
+.i-title span { display: inline-block; animation: i-up 0.9s var(--ease) 0.4s both; }
+.i-title em {
+  display: inline-block; font-style: italic; color: var(--accent);
+  text-shadow: 0 0 40px rgba(125, 226, 184, 0.45); animation: i-up 0.9s var(--ease) 0.55s both;
+}
+.i-tag { margin: 16px 0 0; color: var(--text-2); font-size: clamp(14px, 1.3vw, 18px); animation: i-up 0.9s var(--ease) 0.75s both; }
+@keyframes i-up { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
+
+/* the scene: a 16:9 stage that covers the screen, anchored at the bottom */
+.i-stage {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: max(100vw, 177.78vh); height: max(100vh, 56.25vw);
+}
+.i-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.i-ecg, .i-ecg-glow {
+  fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: i-draw 1.7s cubic-bezier(0.5, 0, 0.3, 1) 0.15s forwards;
+}
+.i-ecg-glow { stroke-width: 10; opacity: 0.25; filter: blur(6px); }
+@keyframes i-draw { to { stroke-dashoffset: 0; } }
+.i-table rect { fill: #24302d; stroke: rgba(255, 255, 255, 0.12); stroke-width: 1.5; }
+.i-table { animation: i-fade 0.8s var(--ease) 0.3s both; }
+.i-gantry { animation: i-rise 0.9s var(--ease) 0.2s both; transform-box: fill-box; }
+@keyframes i-rise { from { opacity: 0; transform: translateY(30px); } }
+@keyframes i-fade { from { opacity: 0; } }
+.i-gantry-body { fill: #1b2724; stroke: rgba(125, 226, 184, 0.35); stroke-width: 2; }
+.i-gantry-inner { fill: #0d1513; stroke: rgba(255, 255, 255, 0.06); stroke-width: 1.5; }
+.i-gantry-base { fill: #1b2724; stroke: rgba(255, 255, 255, 0.1); stroke-width: 1.5; }
+.i-beam { fill: var(--accent); opacity: 0.15; animation: i-beam 2.3s linear 0.7s both; filter: drop-shadow(0 0 10px var(--accent)); }
+@keyframes i-beam { 0%, 36% { opacity: 0.15; } 44%, 58% { opacity: 1; } 66%, 100% { opacity: 0.15; } }
+.i-led { fill: var(--accent); animation: i-blink 1s ease-in-out infinite; }
+
+.i-rider {
+  position: absolute; bottom: 32.9%; left: 14%; width: 8.2%;
+  transform: translateX(-50%); animation: i-ride 2.3s cubic-bezier(0.45, 0, 0.4, 1) 0.7s both;
+}
+.i-rider img { display: block; width: 100%; animation: i-bob 0.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes i-ride { 0% { left: 14%; opacity: 0; } 8% { opacity: 1; } 100% { left: 84%; opacity: 1; } }
+@keyframes i-bob { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(-4%); } }
+
+.i-skip {
+  position: absolute; right: 22px; bottom: 22px; z-index: 3; padding: 8px 14px; border-radius: 99px;
+  border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.06); color: var(--text-2);
+  font: 500 12px var(--sans); cursor: pointer; backdrop-filter: blur(8px);
+  animation: i-fade 0.6s ease 0.6s both;
+}
+.i-skip:hover { color: var(--text); border-color: var(--line-3); }
+
+@keyframes i-blink { 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash { display: none; }
+}
