@@ -1,0 +1,15 @@
+# VoxTell (marks findings from text): conda env `voxtell` (Python 3.12.16, Apple silicon), started by the app as a child process.
+# Kept apart from env `ct` because the two need different numpy / nibabel / mlx / huggingface_hub versions.
+# Pinned versions that were tested together.
+voxtell==0.1.2
+torch==2.15.0
+torchvision==0.29.2
+nnunetv2==2.8.1
+transformers==5.27.1
+numpy==2.5.5
+nibabel==5.5.0
+huggingface_hub==2.7.0
+# Text model (Qwen3-Embedding-4B, 4-bit) that turns a prompt into VoxTell's input
+mlx==0.32.5
+mlx-metal==0.32.5
+mlx-lm==0.32.2
