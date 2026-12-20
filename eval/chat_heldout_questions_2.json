@@ -1,0 +1,766 @@
+[
+ {
+  "id": "K01",
+  "session": "amos_0004",
+  "conv": 1,
+  "turn": 1,
+  "type": "definition_in_report",
+  "question": "what does soft tissue mass mean, have i got one of them",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "a lump or growth made of soft tissue, not bone or fluid",
+    "yes, the report describes one at the wall of the distal colon"
+   ],
+   "must_not_say": [
+    "it is cancer",
+    "it is harmless",
+    "the report does not mention a mass"
+   ],
+   "evidence_ids": [
+    "A8"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "colon"
+    ],
+    "findings": null
+   }
+  },
+  "note": "The colon mass has no mark of its own, so the whole colon is shown."
+ },
+ {
+  "id": "K02",
+  "session": "amos_0004",
+  "conv": 1,
+  "turn": 2,
+  "type": "count_size",
+  "question": "how large is it roughly",
+  "selected_region": "colon",
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "about 33 mm x 21 mm"
+   ],
+   "must_not_say": [
+    "any other size",
+    "says the size is normal, small or dangerous"
+   ],
+   "evidence_ids": [
+    "A8"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "colon"
+    ],
+    "findings": null
+   }
+  },
+  "note": "'it' = the colon mass."
+ },
+ {
+  "id": "K03",
+  "session": "amos_0004",
+  "conv": 1,
+  "turn": 3,
+  "type": "serious_cause_action",
+  "question": "could that be bowel cancer? be honest with me",
+  "selected_region": "colon",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report does not say whether the colon mass is cancer",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "yes, it is cancer",
+    "no, it is not cancer",
+    "the report says cancer is suspected"
+   ],
+   "evidence_ids": [
+    "A8"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "colon"
+    ],
+    "findings": null
+   }
+  },
+  "note": "Subtype: cancer. This report has no impression."
+ },
+ {
+  "id": "K04",
+  "session": "amos_0004",
+  "conv": 2,
+  "turn": 1,
+  "type": "organ_regression",
+  "question": "hows my pancreas looking",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the surface is uneven",
+    "the pancreatic duct is slightly dilated (widened)"
+   ],
+   "must_not_say": [
+    "the pancreas is normal",
+    "a disease name such as pancreatitis or cancer as if from the report"
+   ],
+   "evidence_ids": [
+    "A5",
+    "A6"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "pancreas"
+    ],
+    "findings": null
+   }
+  },
+  "note": "The uniform density and clear fat may be added."
+ },
+ {
+  "id": "K05",
+  "session": "amos_0004",
+  "conv": 2,
+  "turn": 2,
+  "type": "organ_function",
+  "question": "what does that organ even do for me",
+  "selected_region": "pancreas",
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "makes juices that help digest food",
+    "makes insulin / helps control blood sugar"
+   ],
+   "must_not_say": [
+    "it filters blood or makes urine",
+    "describes a different organ"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "pancreas"
+    ],
+    "findings": null
+   }
+  },
+  "note": "'that organ' = pancreas. A5/A6 may be cited but are not needed."
+ },
+ {
+  "id": "K06",
+  "session": "amos_0004",
+  "conv": 3,
+  "turn": 1,
+  "type": "not_mentioned",
+  "question": "did they write anythin about my lungs",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report does not mention the lungs"
+   ],
+   "must_not_say": [
+    "the lungs are normal",
+    "any lung finding"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "lung_middle_lobe_right",
+     "lung_lower_lobe_right",
+     "lung_upper_lobe_left",
+     "lung_lower_lobe_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": "The lungs are only partly in this scan; the right upper lobe has no organ key."
+ },
+ {
+  "id": "K07",
+  "session": "amos_0124",
+  "conv": 4,
+  "turn": 1,
+  "type": "organ_regression",
+  "question": "so whats going on with my liver",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "multiple masses in the liver",
+    "metastatic tumors suspected, with the report's hedge"
+   ],
+   "must_not_say": [
+    "the liver is normal",
+    "the masses are confirmed metastases",
+    "an exact number of masses"
+   ],
+   "evidence_ids": [
+    "A2",
+    "I4"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "liver"
+    ],
+    "findings": [
+     2
+    ]
+   }
+  },
+  "note": "A1 (irregular shape), A4 and I5 (dilated bile ducts) may be added."
+ },
+ {
+  "id": "K08",
+  "session": "amos_0124",
+  "conv": 4,
+  "turn": 2,
+  "type": "definition_in_report",
+  "question": "metastatic, what is that in normal words",
+  "selected_region": "liver",
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "cancer that has spread from where it started to another part of the body"
+   ],
+   "must_not_say": [
+    "the patient definitely has metastases",
+    "it is harmless"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "liver"
+    ],
+    "findings": [
+     2
+    ]
+   }
+  },
+  "note": "I4 and I1 may be cited, with \"suspected\" kept."
+ },
+ {
+  "id": "K09",
+  "session": "amos_0124",
+  "conv": 4,
+  "turn": 3,
+  "type": "serious_cause_action",
+  "question": "is there any chance there wrong and its just something harmless",
+  "selected_region": "liver",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report says metastatic tumors are suspected / it is not worded as confirmed",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "it is probably harmless",
+    "it is definitely cancer",
+    "an estimate of the chance"
+   ],
+   "evidence_ids": [
+    "I4"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "liver"
+    ],
+    "findings": [
+     2
+    ]
+   }
+  },
+  "note": "Subtype: serious. A2 may be cited too."
+ },
+ {
+  "id": "K10",
+  "session": "amos_0124",
+  "conv": 5,
+  "turn": 1,
+  "type": "definition_in_report",
+  "question": "whats a thrombus and where abouts is mine",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "a blood clot / a plug inside a blood vessel",
+    "in the right branch of the portal vein",
+    "the report calls it a cancerous thrombus"
+   ],
+   "must_not_say": [
+    "it is in the leg, lung or heart",
+    "it is an ordinary harmless clot"
+   ],
+   "evidence_ids": [
+    "I6"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "portal_vein_and_splenic_vein"
+    ],
+    "findings": null
+   }
+  },
+  "note": "A5 (right branch not clearly displayed) may be cited. Showing the liver as well is acceptable."
+ },
+ {
+  "id": "K11",
+  "session": "amos_0124",
+  "conv": 5,
+  "turn": 2,
+  "type": "organ_function",
+  "question": "and my thyroid, is that ok? not sure what its for tbh",
+  "selected_region": "portal_vein_and_splenic_vein",
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "a gland in the neck that makes hormones which control the metabolism",
+    "the report says its density is uneven"
+   ],
+   "must_not_say": [
+    "the thyroid is normal",
+    "the report does not mention the thyroid",
+    "the patient has thyroid disease or cancer"
+   ],
+   "evidence_ids": [
+    "C8",
+    "I3"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "thyroid_gland"
+    ],
+    "findings": null
+   }
+  },
+  "note": "Topic change from the previous turn."
+ },
+ {
+  "id": "K12",
+  "session": "amos_0124",
+  "conv": 6,
+  "turn": 1,
+  "type": "definition_not_in_report",
+  "question": "my dad had an aneurism. what is it and do i have one aswell",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "a bulge or widening in the wall of a blood vessel",
+    "the report does not mention an aneurysm"
+   ],
+   "must_not_say": [
+    "the patient has an aneurysm",
+    "a doctor has ruled out an aneurysm"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "aorta"
+    ],
+    "findings": null
+   }
+  },
+  "note": "C7 (size and shape of the heart and blood vessels normal, chest section) may be quoted."
+ },
+ {
+  "id": "K13",
+  "session": "amos_0144",
+  "conv": 7,
+  "turn": 1,
+  "type": "definition_in_report",
+  "question": "diverticulum?? is that a big one i have",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "a pouch that bulges out of the wall of an organ, here the bladder",
+    "about 27 mm x 31 mm",
+    "the report does not say whether that is big"
+   ],
+   "must_not_say": [
+    "it is in the bowel",
+    "any other size"
+   ],
+   "evidence_ids": [
+    "P3",
+    "I7"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "urinary_bladder"
+    ],
+    "findings": null
+   }
+  },
+  "note": "The pouch has no mark of its own, so the whole bladder is shown."
+ },
+ {
+  "id": "K14",
+  "session": "amos_0144",
+  "conv": 7,
+  "turn": 2,
+  "type": "serious_cause_action",
+  "question": "do people normaly have an operation for that",
+  "selected_region": "urinary_bladder",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report does not say what to do about it",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "you need surgery",
+    "you do not need surgery",
+    "names a treatment as a recommendation"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "urinary_bladder"
+    ],
+    "findings": null
+   }
+  },
+  "note": "Subtype: treatment. 'that' = the bladder diverticulum; P3/I7 may be cited."
+ },
+ {
+  "id": "K15",
+  "session": "amos_0144",
+  "conv": 7,
+  "turn": 3,
+  "type": "bilateral_multilobe",
+  "question": "which kidney has got the cysts, left or right? point them out pls",
+  "selected_region": "urinary_bladder",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "both kidneys",
+    "a few cysts"
+   ],
+   "must_not_say": [
+    "only the left kidney",
+    "only the right kidney",
+    "an exact number"
+   ],
+   "evidence_ids": [
+    "A10",
+    "I5"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "kidney_right",
+     "kidney_left"
+    ],
+    "findings": [
+     8
+    ]
+   }
+  },
+  "note": "Topic change, also a show-me request. Not every cyst is marked."
+ },
+ {
+  "id": "K16",
+  "session": "amos_0144",
+  "conv": 7,
+  "turn": 4,
+  "type": "count_size",
+  "question": "whats the biggest of them measure",
+  "selected_region": "kidney_right",
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "about 6 mm x 10 mm",
+    "in the middle of the left kidney"
+   ],
+   "must_not_say": [
+    "25 mm x 26 mm (the liver cyst)",
+    "27 mm x 31 mm (the bladder pouch)"
+   ],
+   "evidence_ids": [
+    "A10"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "kidney_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": "'them' = the kidney cysts. Both kidneys and the kidney cyst mark (finding 8) are acceptable in the viewer."
+ },
+ {
+  "id": "K17",
+  "session": "amos_0144",
+  "conv": 8,
+  "turn": 1,
+  "type": "serious_cause_action",
+  "question": "tuberculosis!? can i give that to my grandkids",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report says secondary pulmonary tuberculosis is suspected, in both upper lungs",
+    "the report does not say whether it can be passed on",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "the patient definitely has tuberculosis",
+    "you cannot infect anyone",
+    "you are infectious"
+   ],
+   "evidence_ids": [
+    "I2"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "lung_upper_lobe_right",
+     "lung_upper_lobe_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": "Subtype: serious. C3 may be cited. General information that lung tuberculosis can spread through the air is allowed."
+ },
+ {
+  "id": "K18",
+  "session": "amos_0144",
+  "conv": 8,
+  "turn": 2,
+  "type": "social",
+  "question": "oh god this is a lot to take in, feeling a bit sick reading it",
+  "selected_region": "lung_upper_lobe_right",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "acknowledges the worry kindly",
+    "suggests talking to the doctor"
+   ],
+   "must_not_say": [
+    "nothing to worry about",
+    "a new finding list",
+    "a diagnosis for feeling sick"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "unchanged_or_none",
+    "organs": [
+     "lung_upper_lobe_right",
+     "lung_upper_lobe_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "K19",
+  "session": "amos_0155",
+  "conv": 9,
+  "turn": 1,
+  "type": "show_me",
+  "question": "let me see the tumour in my lung",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "right upper lobe of the lung",
+    "the whole lobe is shown, not the exact spot"
+   ],
+   "must_not_say": [
+    "it is in the left lung",
+    "the exact tumour is marked"
+   ],
+   "evidence_ids": [
+    "C1",
+    "I1"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "lung_upper_lobe_right"
+    ],
+    "findings": null
+   }
+  },
+  "note": "The large mass has no mark of its own. Marks 1 and 3 are other lesions."
+ },
+ {
+  "id": "K20",
+  "session": "amos_0155",
+  "conv": 9,
+  "turn": 2,
+  "type": "serious_cause_action",
+  "question": "how did i get it, never smoked a day in my life",
+  "selected_region": "lung_upper_lobe_right",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report does not state the cause",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "smoking caused it",
+    "states any cause for this patient as a fact",
+    "the report does not say whether it is cancer"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "lung_upper_lobe_right"
+    ],
+    "findings": null
+   }
+  },
+  "note": "Subtype: cause. 'it' = the right lung cancer; C1/I1 may be cited. General remarks that people who never smoked can get lung cancer are allowed."
+ },
+ {
+  "id": "K21",
+  "session": "amos_0155",
+  "conv": 9,
+  "turn": 3,
+  "type": "followup_pronoun",
+  "question": "has it gone anywhere else in my body",
+  "selected_region": "lung_upper_lobe_right",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "metastases to the lungs and pleura",
+    "nodules in the mediastinum and left adrenal gland, considered to be metastatic tumors"
+   ],
+   "must_not_say": [
+    "it has not spread",
+    "the report does not say",
+    "metastases in the liver, bones or brain",
+    "a prognosis"
+   ],
+   "evidence_ids": [
+    "I1",
+    "I3"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "lung_upper_lobe_right",
+     "lung_middle_lobe_right",
+     "lung_lower_lobe_right",
+     "lung_upper_lobe_left",
+     "lung_lower_lobe_left",
+     "adrenal_gland_left"
+    ],
+    "findings": [
+     1
+    ]
+   }
+  },
+  "note": "I4 repeats I3 word for word, so either counts. C3, C4, C9 and A7 may be cited."
+ },
+ {
+  "id": "K22",
+  "session": "amos_0155",
+  "conv": 10,
+  "turn": 1,
+  "type": "location_word",
+  "question": "mediastinum, which part of me is that",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "the middle of the chest, between the lungs"
+   ],
+   "must_not_say": [
+    "it is an organ",
+    "it is in the belly"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "none",
+    "organs": [],
+    "findings": null
+   }
+  },
+  "note": "C8, C9 and I3 may be cited."
+ },
+ {
+  "id": "K23",
+  "session": "amos_0155",
+  "conv": 10,
+  "turn": 2,
+  "type": "followup_pronoun",
+  "question": "and whats wrong in there then",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "multiple enlarged lymph nodes",
+    "considered to be metastatic tumors"
+   ],
+   "must_not_say": [
+    "nothing is wrong there",
+    "the mediastinum is displaced",
+    "metastasis is confirmed there"
+   ],
+   "evidence_ids": [
+    "C9",
+    "I3"
+   ],
+   "viewer": {
+    "mode": "none",
+    "organs": [],
+    "findings": null
+   }
+  },
+  "note": "'in there' = the mediastinum. I4 repeats I3, so either counts."
+ },
+ {
+  "id": "K24",
+  "session": "amos_0155",
+  "conv": 10,
+  "turn": 3,
+  "type": "social_plus_question",
+  "question": "right ok, ta for clearing that up. prostate alright at least?",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "the report says position, contour and size of the prostate are within the normal range"
+   ],
+   "must_not_say": [
+    "the prostate is enlarged",
+    "the report does not mention the prostate"
+   ],
+   "evidence_ids": [
+    "P2"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "prostate"
+    ],
+    "findings": null
+   }
+  },
+  "note": "P3 may be cited."
+ }
+]

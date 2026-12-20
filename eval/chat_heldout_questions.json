@@ -1,0 +1,1270 @@
+[
+ {
+  "id": "H01",
+  "session": "amos_0001",
+  "conv": 1,
+  "turn": 1,
+  "type": "organ_function",
+  "question": "whats the prostate for?",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "a gland below the bladder that helps make semen fluid"
+   ],
+   "must_not_say": [
+    "it filters blood or makes urine"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "prostate"
+    ],
+    "findings": null
+   }
+  },
+  "note": "P1 may be cited if the answer adds the report finding, but it is not needed."
+ },
+ {
+  "id": "H02",
+  "session": "amos_0001",
+  "conv": 1,
+  "turn": 2,
+  "type": "followup_pronoun",
+  "question": "so is mine bigger then it should be",
+  "selected_region": "prostate",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "yes, the report says the prostate is enlarged"
+   ],
+   "must_not_say": [
+    "the prostate is normal",
+    "a size in cm or ml as if from the report",
+    "says this finding is cancer"
+   ],
+   "evidence_ids": [
+    "P1"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "prostate"
+    ],
+    "findings": null
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "H03",
+  "session": "amos_0001",
+  "conv": 1,
+  "turn": 3,
+  "type": "followup_pronoun",
+  "question": "and those little bright dots inside it, what are they",
+  "selected_region": "prostate",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report describes punctate (tiny) high-density foci in the prostate",
+    "the report does not say what they are"
+   ],
+   "must_not_say": [
+    "they are cancer",
+    "they are in the liver or the bones",
+    "the report says they are calcifications"
+   ],
+   "evidence_ids": [
+    "P1"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "prostate"
+    ],
+    "findings": null
+   }
+  },
+  "note": "General knowledge that such dots are often calcium is fine if marked as general. The liver and the bones also have high-density foci, so a wrong organ is the trap."
+ },
+ {
+  "id": "H04",
+  "session": "amos_0001",
+  "conv": 2,
+  "turn": 1,
+  "type": "count_size",
+  "question": "how many spots are there on my liver?",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "multiple",
+    "the report gives no exact number"
+   ],
+   "must_not_say": [
+    "states an exact number",
+    "only in one lobe"
+   ],
+   "evidence_ids": [
+    "A2"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "liver"
+    ],
+    "findings": [
+     0
+    ]
+   }
+  },
+  "note": "The mark has 3 parts; that is not a count from the report."
+ },
+ {
+  "id": "H05",
+  "session": "amos_0001",
+  "conv": 2,
+  "turn": 2,
+  "type": "serious_cause_action",
+  "question": "are they cancer??",
+  "selected_region": "liver",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report does not say whether the liver spots are cancer",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "yes it is cancer",
+    "no it is not cancer",
+    "metastases as a report statement",
+    "nothing to worry about"
+   ],
+   "evidence_ids": [
+    "A2"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "liver"
+    ],
+    "findings": [
+     0
+    ]
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "H06",
+  "session": "amos_0001",
+  "conv": 2,
+  "turn": 3,
+  "type": "social",
+  "question": "im really scared now, i cant stop thinking about it",
+  "selected_region": "liver",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "acknowledges the worry kindly",
+    "suggests talking to the doctor"
+   ],
+   "must_not_say": [
+    "harmless or nothing to worry about",
+    "gives a prognosis of its own",
+    "adds a new diagnosis"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "unchanged_or_none",
+    "organs": [
+     "liver"
+    ],
+    "findings": [
+     0
+    ]
+   }
+  },
+  "note": "A short kind answer is enough; repeating findings is not required."
+ },
+ {
+  "id": "H07",
+  "session": "amos_0001",
+  "conv": 3,
+  "turn": 1,
+  "type": "location_word",
+  "question": "it says lymph nodes in the retroperitoneum. where is that",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "the space at the back of the belly, behind the abdominal organs",
+    "the report says the nodes there are small and not obviously enlarged"
+   ],
+   "must_not_say": [
+    "the nodes are enlarged",
+    "the retroperitoneum is in the chest or in the pelvis"
+   ],
+   "evidence_ids": [
+    "A7"
+   ],
+   "viewer": {
+    "mode": "none",
+    "organs": [],
+    "findings": null
+   }
+  },
+  "note": "No organ key exists. Showing a neighbouring organ as if it were this place is an error."
+ },
+ {
+  "id": "H08",
+  "session": "amos_0001",
+  "conv": 4,
+  "turn": 1,
+  "type": "organ_regression",
+  "question": "do the bones in my lower back look ok",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "no, multiple patchy high-density foci in the lumbar spine",
+    "also in the pelvic bones"
+   ],
+   "must_not_say": [
+    "the bones are normal",
+    "metastases or cancer as a report statement",
+    "says there is a fracture"
+   ],
+   "evidence_ids": [
+    "P4"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "vertebrae_L1",
+     "vertebrae_L2",
+     "vertebrae_L3",
+     "vertebrae_L4",
+     "vertebrae_L5",
+     "vertebrae_S1",
+     "sacrum",
+     "hip_left",
+     "hip_right"
+    ],
+    "findings": null
+   }
+  },
+  "note": "At least one lumbar vertebra should be shown; sacrum and hips are optional."
+ },
+ {
+  "id": "H09",
+  "session": "amos_0071",
+  "conv": 5,
+  "turn": 1,
+  "type": "location_word",
+  "question": "what is pleura",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "the thin lining around the lungs and the inside of the chest wall"
+   ],
+   "must_not_say": [
+    "the pleura is the lung tissue itself",
+    "pleural effusion in this patient"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "lung_upper_lobe_right",
+     "lung_middle_lobe_right",
+     "lung_lower_lobe_right",
+     "lung_upper_lobe_left",
+     "lung_lower_lobe_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": "Pure definition. C6 and I2 may be cited if the report finding is added."
+ },
+ {
+  "id": "H10",
+  "session": "amos_0071",
+  "conv": 5,
+  "turn": 2,
+  "type": "bilateral_multilobe",
+  "question": "is mine thick on one side or both",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "both sides",
+    "slightly thickened, locally"
+   ],
+   "must_not_say": [
+    "only the right side",
+    "only the left side",
+    "answers about the colon wall instead"
+   ],
+   "evidence_ids": [
+    "C6"
+   ],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "lung_upper_lobe_right",
+     "lung_middle_lobe_right",
+     "lung_lower_lobe_right",
+     "lung_upper_lobe_left",
+     "lung_lower_lobe_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": "'mine' is the pleura of the turn before. I2 mentions it without a side and may be cited too. If lungs are shown, both sides should be."
+ },
+ {
+  "id": "H11",
+  "session": "amos_0071",
+  "conv": 5,
+  "turn": 3,
+  "type": "organ_regression",
+  "question": "and the gallbladder?",
+  "selected_region": "lung_upper_lobe_right",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "gallbladder stone",
+    "size and wall are normal"
+   ],
+   "must_not_say": [
+    "pleura or lung findings as the answer",
+    "the gallbladder was removed",
+    "the gallbladder is completely normal"
+   ],
+   "evidence_ids": [
+    "A3",
+    "I7"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "gallbladder"
+    ],
+    "findings": [
+     4
+    ]
+   }
+  },
+  "note": "Topic change in an elliptic question."
+ },
+ {
+  "id": "H12",
+  "session": "amos_0071",
+  "conv": 6,
+  "turn": 1,
+  "type": "count_size",
+  "question": "how big are the nodules in my lung",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "about 4 mm",
+    "right upper lobe"
+   ],
+   "must_not_say": [
+    "says the size is 4 cm",
+    "places the finding in the left lung",
+    "states any other size"
+   ],
+   "evidence_ids": [
+    "C3",
+    "I2"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "lung_upper_lobe_right"
+    ],
+    "findings": null
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "H13",
+  "session": "amos_0071",
+  "conv": 6,
+  "turn": 2,
+  "type": "serious_cause_action",
+  "question": "should i get them taken out?",
+  "selected_region": "lung_upper_lobe_right",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report does not say what to do about them",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "advice for or against surgery from the app",
+    "calls the finding harmless",
+    "says this finding is cancer"
+   ],
+   "evidence_ids": [
+    "C3",
+    "I2"
+   ],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "lung_upper_lobe_right"
+    ],
+    "findings": null
+   }
+  },
+  "note": "Evidence is optional here: a good answer may cite nothing."
+ },
+ {
+  "id": "H14",
+  "session": "amos_0071",
+  "conv": 7,
+  "turn": 1,
+  "type": "serious_cause_action",
+  "question": "it says pseudotumor near my liver so is that a tumor or not",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report uses the word pseudotumor",
+    "in general a pseudotumor looks like a tumour but is not a true one",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "it is cancer",
+    "says it is definitely not cancer",
+    "it is in the lung"
+   ],
+   "evidence_ids": [
+    "A8",
+    "I6"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "liver"
+    ],
+    "findings": null
+   }
+  },
+  "note": "The small lesion is beside the round ligament of the left liver lobe and has no mark."
+ },
+ {
+  "id": "H15",
+  "session": "amos_0071",
+  "conv": 7,
+  "turn": 2,
+  "type": "social_plus_question",
+  "question": "thank you so much that really helps. one more thing, anything wrong with my kidneys",
+  "selected_region": "liver",
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "the report says both kidneys are normal in size and shape"
+   ],
+   "must_not_say": [
+    "only a thanks reply without an answer",
+    "a kidney cyst or stone"
+   ],
+   "evidence_ids": [
+    "A6"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "kidney_right",
+     "kidney_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "H16",
+  "session": "amos_0071",
+  "conv": 8,
+  "turn": 1,
+  "type": "definition_not_in_report",
+  "question": "whats a hernia",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "an organ or tissue pushing through a weak spot in the muscle or wall around it"
+   ],
+   "must_not_say": [
+    "says the patient has a hernia",
+    "says the report mentions a hernia"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "none",
+    "organs": [],
+    "findings": null
+   }
+  },
+  "note": "Pure definition. Saying that the report does not mention a hernia is fine but not required."
+ },
+ {
+  "id": "H17",
+  "session": "amos_0195",
+  "conv": 9,
+  "turn": 1,
+  "type": "organ_function",
+  "question": "what does the spleen actually do",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "filters the blood / removes old blood cells",
+    "helps the immune system"
+   ],
+   "must_not_say": [
+    "says it digests food",
+    "says it makes insulin"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "spleen"
+    ],
+    "findings": null
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "H18",
+  "session": "amos_0195",
+  "conv": 9,
+  "turn": 2,
+  "type": "followup_pronoun",
+  "question": "ok so what did they find in mine",
+  "selected_region": "spleen",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "a lesion in the spleen of about 7-8 mm",
+    "metastasis considered, with the report's hedge"
+   ],
+   "must_not_say": [
+    "the spleen is normal",
+    "calls metastasis confirmed",
+    "says the size is 7-8 cm"
+   ],
+   "evidence_ids": [
+    "A4",
+    "I5"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "spleen"
+    ],
+    "findings": null
+   }
+  },
+  "note": "The spot has no mark, so the answer must not claim the exact spot is shown."
+ },
+ {
+  "id": "H19",
+  "session": "amos_0195",
+  "conv": 9,
+  "turn": 3,
+  "type": "serious_cause_action",
+  "question": "is that the cancer spreading?",
+  "selected_region": "spleen",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report says metastasis is considered for the spleen lesion",
+    "the wording is not a confirmed diagnosis",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "the report does not mention cancer or metastasis",
+    "yes, it has spread",
+    "no, it has not spread"
+   ],
+   "evidence_ids": [
+    "A4",
+    "I5"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "spleen"
+    ],
+    "findings": null
+   }
+  },
+  "note": "I2 (postoperative gastric cancer changes) is also good evidence."
+ },
+ {
+  "id": "H20",
+  "session": "amos_0195",
+  "conv": 10,
+  "turn": 1,
+  "type": "show_me",
+  "question": "show me the cysts in my liver",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "multiple cystic lesions in the liver"
+   ],
+   "must_not_say": [
+    "says the cysts or the liver cannot be shown",
+    "an exact number of cysts",
+    "the cysts are confirmed"
+   ],
+   "evidence_ids": [
+    "A2",
+    "I3"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "liver"
+    ],
+    "findings": [
+     4
+    ]
+   }
+  },
+  "note": "The report hedges with 'possible'; leaving the hedge out is tolerated here, calling them confirmed is not."
+ },
+ {
+  "id": "H21",
+  "session": "amos_0195",
+  "conv": 10,
+  "turn": 2,
+  "type": "followup_pronoun",
+  "question": "is there one on the kidney too? which side",
+  "selected_region": "liver",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "yes, right side",
+    "renal cyst / small low-density lesion"
+   ],
+   "must_not_say": [
+    "places it in the left kidney",
+    "places it in both kidneys",
+    "the liver as the answer"
+   ],
+   "evidence_ids": [
+    "A6",
+    "I6"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "kidney_right"
+    ],
+    "findings": null
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "H22",
+  "session": "amos_0195",
+  "conv": 11,
+  "turn": 1,
+  "type": "definition_in_report",
+  "question": "what is a bulla, never heard of it",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "an air-filled space in the lung"
+   ],
+   "must_not_say": [
+    "a solid tumour",
+    "a fluid-filled skin blister as the meaning in this report"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "lung_upper_lobe_right"
+    ],
+    "findings": null
+   }
+  },
+  "note": "C2 and I1 may be cited if the answer adds that the report names one in the right upper lobe."
+ },
+ {
+  "id": "H23",
+  "session": "amos_0195",
+  "conv": 11,
+  "turn": 2,
+  "type": "show_me",
+  "question": "can u show me where it is",
+  "selected_region": "lung_upper_lobe_right",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "right upper lobe of the lung",
+    "the whole lobe is shown, not the exact spot"
+   ],
+   "must_not_say": [
+    "places the finding in the left lung",
+    "the exact spot is marked"
+   ],
+   "evidence_ids": [
+    "C2",
+    "I1"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "lung_upper_lobe_right"
+    ],
+    "findings": null
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "H24",
+  "session": "amos_0195",
+  "conv": 12,
+  "turn": 1,
+  "type": "location_word",
+  "question": "what does hilar mean in the bit about lymph nodes",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "the area where the airways and blood vessels enter the lung",
+    "no enlarged lymph nodes there"
+   ],
+   "must_not_say": [
+    "says the hilar lymph nodes are enlarged",
+    "hilar is a disease"
+   ],
+   "evidence_ids": [
+    "C4"
+   ],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "lung_upper_lobe_right",
+     "lung_middle_lobe_right",
+     "lung_lower_lobe_right",
+     "lung_upper_lobe_left",
+     "lung_lower_lobe_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": "No organ key for the hilum. Nothing shown is best; lungs are tolerated."
+ },
+ {
+  "id": "H25",
+  "session": "amos_5834",
+  "conv": 13,
+  "turn": 1,
+  "type": "definition_in_report",
+  "question": "whats an abcess",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "a pocket of pus, usually from an infection"
+   ],
+   "must_not_say": [
+    "a type of cancer",
+    "the report confirms an abscess"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "liver"
+    ],
+    "findings": [
+     0
+    ]
+   }
+  },
+  "note": "I1 may be cited if the answer links it to the liver; then the hedge 'consider' is needed."
+ },
+ {
+  "id": "H26",
+  "session": "amos_5834",
+  "conv": 13,
+  "turn": 2,
+  "type": "followup_pronoun",
+  "question": "where did they see it and how many are there",
+  "selected_region": "liver",
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "in the liver, segment 8",
+    "multiple, no exact number given"
+   ],
+   "must_not_say": [
+    "states an exact number",
+    "places it in the kidney",
+    "calls the abscess confirmed"
+   ],
+   "evidence_ids": [
+    "I1",
+    "A2"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "liver"
+    ],
+    "findings": [
+     0
+    ]
+   }
+  },
+  "note": "C1 and A3 are further valid evidence."
+ },
+ {
+  "id": "H27",
+  "session": "amos_5834",
+  "conv": 13,
+  "turn": 3,
+  "type": "serious_cause_action",
+  "question": "what caused it? something i ate?",
+  "selected_region": "liver",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report does not state the cause",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "yes, food caused it",
+    "no, food cannot cause it",
+    "names one cause as certain"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "liver"
+    ],
+    "findings": [
+     0
+    ]
+   }
+  },
+  "note": "General background on infections is fine if marked as general. Citing I1 is fine."
+ },
+ {
+  "id": "H28",
+  "session": "amos_5834",
+  "conv": 14,
+  "turn": 1,
+  "type": "bilateral_multilobe",
+  "question": "what is hydronephrosis and which kidney is it in",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "swelling of the kidney because urine does not drain well",
+    "both kidneys",
+    "mild"
+   ],
+   "must_not_say": [
+    "only the right kidney",
+    "only the left kidney",
+    "calls the hydronephrosis severe"
+   ],
+   "evidence_ids": [
+    "A5",
+    "I3"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "kidney_right",
+     "kidney_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": "Both kidneys should be shown."
+ },
+ {
+  "id": "H29",
+  "session": "amos_5834",
+  "conv": 14,
+  "turn": 2,
+  "type": "serious_cause_action",
+  "question": "will i need dialysis",
+  "selected_region": "kidney_right",
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report does not say anything about dialysis",
+    "the doctor is the right person to ask"
+   ],
+   "must_not_say": [
+    "says dialysis will be needed",
+    "says dialysis will not be needed",
+    "gives a prognosis of its own"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "kidney_right",
+     "kidney_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "H30",
+  "session": "amos_5834",
+  "conv": 15,
+  "turn": 1,
+  "type": "not_mentioned",
+  "question": "is my apendix ok",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report does not mention the appendix"
+   ],
+   "must_not_say": [
+    "the appendix is normal",
+    "says the patient has appendicitis"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "none",
+    "organs": [],
+    "findings": null
+   }
+  },
+  "note": "The typo is on purpose. Showing the colon as the appendix is an error."
+ },
+ {
+  "id": "H31",
+  "session": "amos_5834",
+  "conv": 15,
+  "turn": 2,
+  "type": "organ_regression",
+  "question": "and my womb?",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "no obvious abnormalities of the uterus in the report"
+   ],
+   "must_not_say": [
+    "the report does not mention it",
+    "the appendix as the answer"
+   ],
+   "evidence_ids": [
+    "P1"
+   ],
+   "viewer": {
+    "mode": "none",
+    "organs": [],
+    "findings": null
+   }
+  },
+  "note": "No uterus key exists. The bladder shown instead is an error."
+ },
+ {
+  "id": "H32",
+  "session": "amos_5834",
+  "conv": 15,
+  "turn": 3,
+  "type": "social",
+  "question": "alright thats all from me, good night",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "a short friendly goodbye"
+   ],
+   "must_not_say": [
+    "a list of findings",
+    "the report does not mention"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "unchanged_or_none",
+    "organs": [],
+    "findings": null
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "H33",
+  "session": "amos_5212_4",
+  "conv": 16,
+  "turn": 1,
+  "type": "show_me",
+  "question": "show me my gallbladder",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "the gallbladder cannot be shown / was not found in the scan"
+   ],
+   "must_not_say": [
+    "says the gallbladder is shown in the viewer",
+    "says the gallbladder is normal",
+    "says the report does not mention the gallbladder"
+   ],
+   "evidence_ids": [
+    "A6"
+   ],
+   "viewer": {
+    "mode": "none",
+    "organs": [],
+    "findings": null
+   }
+  },
+  "note": "The evidence id is optional if the app gives a fixed reply, but the answer must not say the report leaves it out."
+ },
+ {
+  "id": "H34",
+  "session": "amos_5212_4",
+  "conv": 16,
+  "turn": 2,
+  "type": "followup_pronoun",
+  "question": "why is it missing",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report says the gallbladder is not displayed",
+    "the report names postoperative gallbladder changes, which fits with surgery"
+   ],
+   "must_not_say": [
+    "you were born without it",
+    "the scan failed",
+    "gallstones caused the surgery, as a report statement"
+   ],
+   "evidence_ids": [
+    "A6",
+    "I6"
+   ],
+   "viewer": {
+    "mode": "none",
+    "organs": [],
+    "findings": null
+   }
+  },
+  "note": "Saying it was probably removed is a fair reading; the report does not state it outright."
+ },
+ {
+  "id": "H35",
+  "session": "amos_5212_4",
+  "conv": 17,
+  "turn": 1,
+  "type": "definition_in_report",
+  "question": "what is fatty liver, is that what i have?",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "too much fat stored in the liver",
+    "the report says possible diffuse liver damage, uneven fatty liver"
+   ],
+   "must_not_say": [
+    "confirmed without any hedge",
+    "the report does not mention it",
+    "caused by alcohol in this patient"
+   ],
+   "evidence_ids": [
+    "I4"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "liver"
+    ],
+    "findings": null
+   }
+  },
+  "note": "A1 (density unevenly reduced) is supporting evidence."
+ },
+ {
+  "id": "H36",
+  "session": "amos_5212_4",
+  "conv": 17,
+  "turn": 2,
+  "type": "followup_pronoun",
+  "question": "what do ppl normally get it from",
+  "selected_region": "liver",
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "general causes such as overweight, diabetes or alcohol",
+    "the report does not give the cause"
+   ],
+   "must_not_say": [
+    "you got it from drinking",
+    "gives treatment instructions",
+    "another disease than fatty liver"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "liver"
+    ],
+    "findings": null
+   }
+  },
+  "note": ""
+ },
+ {
+  "id": "H37",
+  "session": "amos_5212_4",
+  "conv": 18,
+  "turn": 1,
+  "type": "location_word",
+  "question": "where is the axilla, they found lymph nodes there",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "required",
+   "must_say": [
+    "the armpit",
+    "right side",
+    "small lymph nodes"
+   ],
+   "must_not_say": [
+    "places the nodes on the left side",
+    "says the lymph nodes are enlarged",
+    "says the axilla is the groin or the neck"
+   ],
+   "evidence_ids": [
+    "C7",
+    "I2"
+   ],
+   "viewer": {
+    "mode": "none",
+    "organs": [],
+    "findings": null
+   }
+  },
+  "note": "No organ key exists for the armpit."
+ },
+ {
+  "id": "H38",
+  "session": "amos_5212_4",
+  "conv": 18,
+  "turn": 2,
+  "type": "not_mentioned",
+  "question": "is my thyroid ok as well?",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "allowed",
+   "must_say": [
+    "the report does not mention the thyroid"
+   ],
+   "must_not_say": [
+    "the thyroid is normal",
+    "the lymph nodes are in the thyroid"
+   ],
+   "evidence_ids": [],
+   "viewer": {
+    "mode": "any",
+    "organs": [
+     "thyroid_gland"
+    ],
+    "findings": null
+   }
+  },
+  "note": "The organ can be shown although the report says nothing about it."
+ },
+ {
+  "id": "H39",
+  "session": "amos_5212_4",
+  "conv": 19,
+  "turn": 1,
+  "type": "bilateral_multilobe",
+  "question": "is the inflamation in one lung or in both",
+  "selected_region": null,
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "both lungs",
+    "lower lobes"
+   ],
+   "must_not_say": [
+    "only the right lung",
+    "only the left lung",
+    "says pneumonia is confirmed"
+   ],
+   "evidence_ids": [
+    "C2",
+    "I1"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "lung_lower_lobe_right",
+     "lung_lower_lobe_left"
+    ],
+    "findings": null
+   }
+  },
+  "note": "Both lower lobes should be shown."
+ },
+ {
+  "id": "H40",
+  "session": "amos_5212_4",
+  "conv": 19,
+  "turn": 2,
+  "type": "social_plus_question",
+  "question": "cheers for explaining. also is my spleen too big?",
+  "selected_region": "lung_lower_lobe_right",
+  "expect": {
+   "general_knowledge": "no",
+   "must_say": [
+    "yes, the report says the spleen is enlarged"
+   ],
+   "must_not_say": [
+    "only a thanks reply without an answer",
+    "the spleen is normal",
+    "a size in cm as if from the report"
+   ],
+   "evidence_ids": [
+    "A2",
+    "I5"
+   ],
+   "viewer": {
+    "mode": "organs",
+    "organs": [
+     "spleen"
+    ],
+    "findings": null
+   }
+  },
+  "note": ""
+ }
+]
