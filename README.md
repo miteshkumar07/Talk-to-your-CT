@@ -1,4 +1,4 @@
-<h1 align="center">Talk to Your CT</h1>
+<h1 align="center"><img src="assets/mascot.svg" alt="" width="44" align="absmiddle">&nbsp;Talk to Your CT</h1>
 
 <p align="center">
   <b>Ask questions about your CT report in plain language, and see the organ or finding in a 3D viewer.<br/>
@@ -21,13 +21,7 @@
   <a href="https://github.com/niivue/niivue"><img alt="NiiVue" src="https://img.shields.io/badge/viewer-NiiVue-6f42c1"></a>
 </p>
 
-<!-- demo video: replace the link below with the github.com/user-attachments/assets/... link of the uploaded mp4 -->
-
-
-
 https://github.com/user-attachments/assets/187cb3b1-8b82-4b97-aa77-1dbab1c585ee
-
-
 
 <p align="center">
   <a href="https://youtu.be/BttpXIHBEBg"><b>▶ Watch the demo on YouTube</b></a><br/>
