@@ -22,7 +22,7 @@ function Root() {
   }, []);
   return (
     <>
-      {hash === "#welcome" ? <Landing /> : <App />}
+      {hash === "#welcome" ? <Landing /> : <App paused={intro} />}
       {intro && <Intro onDone={() => setIntro(false)} />}
     </>
   );

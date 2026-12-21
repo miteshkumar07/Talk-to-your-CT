@@ -21,7 +21,8 @@ let msgId = 0;
 const nextId = () => ++msgId;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export default function App() {
+// paused: the welcome intro is still playing; loading a CT now would make its animation stutter.
+export default function App({ paused = false }: { paused?: boolean }) {
   const viewer = useRef<CTViewer | null>(null);
   if (!viewer.current) viewer.current = new CTViewer();
   const v = viewer.current;
@@ -184,12 +185,12 @@ export default function App() {
     return () => window.removeEventListener("hashchange", on);
   }, []);
   useEffect(() => {
-    if (!online || pipeline) return;
+    if (!online || pipeline || paused) return;
     const running = scan || opening ? null : processingSession(sessions, hash);
     if (running) void runPipeline(running, async () => ({ session_id: running }), true);
     else if (hash && hash !== (opening ?? scan?.id) && sessions.some((s) => s.id === hash && s.stage === "ready")) void openScan(hash);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hash, online, sessions]);
+  }, [hash, online, sessions, paused]);
 
   const resetView = useCallback(() => {
     v.reset();
