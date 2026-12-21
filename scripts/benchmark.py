@@ -1,4 +1,4 @@
-"""Speed and memory benchmark: TotalSegmentator and MedGemma 1.5 4B (4-bit MLX) in isolated subprocesses.
+"""Speed and memory benchmark: TotalSegmentator and MedGemma (4-bit MLX) in isolated subprocesses.
 
 Never loads TotalSegmentator and MedGemma in the same process (16 GB unified memory limit).
 Written for TotalSegmentator 2.18.0 and mlx-vlm 0.7.11.
@@ -18,7 +18,7 @@ import time
 from pathlib import Path
 
 DEFAULT_CT = "data/raw/AMOS-MM/imagesVa/amos_0155.nii.gz"
-DEFAULT_MODEL = "mlx-community/medgemma-1.5-4b-it-4bit"
+DEFAULT_MODEL = "nativ-community/medgemma-2-E4B-it-4bit"  # the app's model (backend/app/llm/engine.py MODEL_ID)
 DEFAULT_OUT = "data/processed/p0_benchmark.json"
 
 
@@ -204,7 +204,7 @@ def _spawn_stage(args_list: list[str]) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Phase 0 isolated benchmark for Talk to Your CT.")
+    parser = argparse.ArgumentParser(description="Isolated speed and memory benchmark for Talk to Your CT.")
     parser.add_argument("--stage", choices=["all", "seg", "llm"], default="all")
     parser.add_argument("--ct", default=DEFAULT_CT, help="Path to input NIfTI CT scan.")
     parser.add_argument("--seg-modes", nargs="+", default=["fast", "full"], choices=["fastest", "fast", "full"])
