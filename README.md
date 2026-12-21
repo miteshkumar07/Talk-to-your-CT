@@ -23,7 +23,11 @@
 
 <!-- demo video: replace the link below with the github.com/user-attachments/assets/... link of the uploaded mp4 -->
 
-https://github.com/user-attachments/assets/REPLACE_WITH_VIDEO_ID
+
+
+https://github.com/user-attachments/assets/187cb3b1-8b82-4b97-aa77-1dbab1c585ee
+
+
 
 <p align="center">
   <a href="https://youtu.be/BttpXIHBEBg"><b>▶ Watch the demo on YouTube</b></a><br/>
