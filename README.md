@@ -41,10 +41,12 @@ https://github.com/user-attachments/assets/187cb3b1-8b82-4b97-aa77-1dbab1c585ee
 
 Upload a CT (`.nii` or `.nii.gz`) and its radiology report (`.txt`, `.pdf` or `.json`). After one to four minutes of processing you can:
 
-- **Ask** about the report by typing, or hold the microphone button and speak. Every answer lists the report sentences it is based on.
+- **Ask** about the report by typing, or hold the microphone button and speak. Answers list the report sentences they are based on; click one to see it highlighted in the full report.
 - **See** the organ from the answer highlighted and zoomed in axial, coronal, sagittal and 3D views.
 - **Find** single findings (a cyst, a nodule, fluid around the lungs) marked as their own spot, when the software could place them believably.
 - **Read** a short summary of the report, or have answers read aloud.
+
+While a scan is processed, the page shows each step with its time, and two small organ games fill the wait. The page has a light and a dark theme.
 
 When something is missing, the app says so: "I could not find this in your report", "I could not mark the exact spot", or "Whole organ shown, not an exact spot".
 
@@ -150,17 +152,24 @@ python scripts/chat_cli.py                # chat with a processed scan in the te
 
 All numbers were measured on the MacBook Air M5 (16 GB).
 
-**Processing time.** 44 to 228 s per scan on 20 scans, median about 104 s. Most of it is VoxTell marking the findings. A chat answer takes 4 to 7 s.
+**Processing time.** 44 to 228 s per scan on 20 scans, median about 104 s. Most of it is VoxTell marking the findings. Most chat answers take 4 to 7 s (median 4.6 s over 110 answers).
 
-**Organ masks.** Dice overlap with the AMOS labels, mean of 5 scans (1.0 is perfect):
+**Organ masks.** Dice overlap with the AMOS labels on 5 scans (1.0 is perfect):
 
-| Organ | Dice | Organ | Dice |
-|---|---:|---|---:|
-| Liver | 0.95 | Bladder | 0.77 |
-| Right kidney | 0.91 | Left kidney | 0.77 |
-| Aorta | 0.89 | Gallbladder | 0.66 |
-| Spleen | 0.89 | Pancreas | 0.53 |
-| Stomach | 0.86 | Duodenum | 0.40 |
+| Organ | Mean | Median |
+|---|---:|---:|
+| Liver | 0.95 | 0.95 |
+| Right kidney | 0.91 | 0.93 |
+| Aorta | 0.89 | 0.89 |
+| Spleen | 0.88 | 0.93 |
+| Stomach | 0.86 | 0.90 |
+| Bladder | 0.77 | 0.80 |
+| Left kidney | 0.77 | 0.93 |
+| Gallbladder | 0.66 | 0.66 |
+| Pancreas | 0.53 | 0.71 |
+| Duodenum | 0.40 | 0.49 |
+
+Single scans pull some means down. In `amos_0005` the dataset's left-kidney label is about ten times the size of a kidney (left kidney 0.13), and in `amos_0006` the pancreas and duodenum masks do not overlap the labels at all (0.00).
 
 **Finding list.** On 40 unseen AMOS reports, MedGemma's checked list found more findings than word rules alone (F1 0.78 against 0.67). If MedGemma fails, the word rules make the list.
 
@@ -189,6 +198,7 @@ On a later set of 30 new questions on 5 new scans, the viewer showed the right p
 - Many findings get no mark. The app then shows the whole organ, which can be far larger than the finding.
 - Organ masks come from the fast 3 mm model. Small organs (adrenal glands, duodenum, gallbladder) are rough, and an organ deformed by a large tumour can be partly missed.
 - Rules for negation, findings and organs are written for English reports.
+- The web page was tested in Chrome on macOS.
 
 ## Tests
 
@@ -210,6 +220,10 @@ backend/app/report/     reading reports, negation, finding plan, organ words, gl
 backend/app/findings/   VoxTell and the mark checks
 backend/app/llm/        question rules, prompts, safety rules, MedGemma, summary
 backend/app/voice/      speech check, read aloud
+backend/app/session/    saved scans and chats
+backend/app/main.py     FastAPI server
+scripts/                start script, pipeline and chat in the terminal, benchmark
+assets/                 pictures for this README
 web/                    React + TypeScript page with the NiiVue viewer
 frontend/               first version of the page, at /classic/
 eval/                   evaluation scripts and question sets
