@@ -14,9 +14,16 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2208.05868"><img alt="TotalSegmentator" src="https://img.shields.io/badge/arXiv-TotalSegmentator-b31b1b"></a>
-  <a href="https://arxiv.org/abs/2511.11450"><img alt="VoxTell" src="https://img.shields.io/badge/arXiv-VoxTell-b31b1b"></a>
-  <a href="https://huggingface.co/nativ-community/medgemma-2-E4B-it-4bit"><img alt="Model" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-MedGemma%202%20E4B-ffcc4d"></a>
+  <a href="https://huggingface.co/nativ-community/medgemma-2-E4B-it-4bit"><img alt="MedGemma 2 E4B model" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-MedGemma%202%20E4B-ffcc4d"></a>
+  <a href="https://huggingface.co/mrokuss/VoxTell"><img alt="VoxTell model" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-VoxTell-ffcc4d"></a>
+  <a href="https://huggingface.co/mlx-community/Qwen3-Embedding-4B-4bit-DWQ"><img alt="Qwen3-Embedding-4B model" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-Qwen3%20Embedding%204B-ffcc4d"></a>
+  <a href="https://huggingface.co/prince-canuma/Kokoro-82M"><img alt="Kokoro-82M model" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-Kokoro%2082M-ffcc4d"></a>
+  <a href="https://github.com/wasserth/TotalSegmentator"><img alt="TotalSegmentator model" src="https://img.shields.io/badge/model-TotalSegmentator-181717?logo=github"></a>
+</p>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2208.05868"><img alt="TotalSegmentator paper" src="https://img.shields.io/badge/arXiv-TotalSegmentator-b31b1b"></a>
+  <a href="https://arxiv.org/abs/2511.11450"><img alt="VoxTell paper" src="https://img.shields.io/badge/arXiv-VoxTell-b31b1b"></a>
   <a href="https://github.com/niivue/niivue"><img alt="NiiVue" src="https://img.shields.io/badge/viewer-NiiVue-6f42c1"></a>
 </p>
 
