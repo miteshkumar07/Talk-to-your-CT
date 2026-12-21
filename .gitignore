@@ -5,7 +5,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
-plan.md
-Course intro.pdf
-presentations/
-notebooks/
+web/dist/

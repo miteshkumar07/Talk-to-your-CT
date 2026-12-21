@@ -1,17 +1,28 @@
-# Core pinned dependencies verified in conda env `ct` (Python 3.11.18, arm64)
+# App: conda env `ct` (Python 3.11.18, Apple silicon). VoxTell has its own env: requirements-voxtell.txt
+# Pinned versions that were tested together.
 torch==2.15.0
 TotalSegmentator==2.18.0
 SimpleITK==2.5.6
 nibabel==5.4.2
+scipy==1.17.1
 numpy==2.4.6
 pydantic==2.14.2
 fastapi==0.162.0
 uvicorn==0.54.0
 python-multipart==0.0.33
-PyMuPDF==2.1
+pypdf==7.4.2
+cryptography==50.0.2
 mlx==0.32.4
 mlx-metal==0.32.4
 mlx-vlm==0.7.11
 huggingface_hub==2.4.0
 pillow==13.0.0
 psutil==7.2.2
+requests==2.34.2
+# Voice: Kokoro-82M read-aloud via mlx-audio; MedGemma 2 itself does the hearing (no extra model)
+mlx-audio==0.6.4
+misaki[en]==0.9.4
+spacy==3.8.21
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+# Only for the pictures made by scripts in eval/
+matplotlib==3.11.2
