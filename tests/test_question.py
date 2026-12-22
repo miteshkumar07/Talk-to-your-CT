@@ -6,7 +6,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from backend.app.llm.chat import DEFER_TO_DOCTOR, SMALL_TALK_REPLIES, answer_question
+from backend.app.llm.chat import DEFER_TO_DOCTOR, SMALL_TALK_REPLIES, answer_question, missed_sources, supported_by_answer
 from backend.app.llm.question import ADVICE_REPLY, CAUSE_REPLY, direct_reply, without_runaway_citations, place_reply, without_contradiction, without_false_reassurance, closing_kind, follows_up, without_guessed_causes
 from backend.app.report.finding_plan import link_impression, plan_findings
 from backend.app.report.glossary import ENTRIES, find_terms
@@ -46,7 +46,11 @@ class Chat:
         self.store.write_json("s", "chat.json", {"active_region": None, "summary": "", "turns": []})
 
     def ask(self, q: str, selected: str | None = None, **reply) -> dict:
-        self.eng.reply = {"answer": "Your report says something.", **reply}
+        # without a given answer, the stub's answer repeats the sentences it cites (a faithful answer)
+        lines = self.store.read_json("s", "report_sentences.json") + [{"id": f"I{n}", "text": t} for n, t in enumerate(
+            (t for ts in self.store.read_json("s", "report_impression.json").values() for t in ts), 1)]
+        cited = [x["text"] for x in lines if x["id"] in {e.split()[0] for e in reply.get("report_evidence", [])}]
+        self.eng.reply = {"answer": "Your report says: " + " ".join(cited) if cited else "Your report says something.", **reply}
         n = len(self.eng.prompts)
         t = answer_question(self.eng, self.store, "s", q, selected_region=selected)
         t["prompt"] = self.eng.prompts[n] if len(self.eng.prompts) > n else None
@@ -93,8 +97,13 @@ def main() -> None:
             t = c.ask(q)
             assert t["prompt"] is None and t["answer"]["answer"].startswith("In general"), (q, t["answer"])
         # a question without a topic: the model's organs in its order, if the cited lines are about them
-        t = c.ask("what is the most important thing in my report?", report_evidence=["I1", "I2"], organs=["kidney_right", "liver", "lung_lower_lobe_left"])
+        t = c.ask("what is the most important thing in my report?", answer="Your report says there is inflammation in both lower lungs and a cyst in the right kidney.",
+                  report_evidence=["I1", "I2"], organs=["kidney_right", "liver", "lung_lower_lobe_left"])
         assert t["answer"]["organs"] == ["kidney_right", "lung_lower_lobe_left"], t["answer"]
+        # a whole turn: a cited sentence the answer does not use is not shown as a source, but the viewer still uses it
+        t = c.ask("what is the most important thing in my report?", answer="Your report says the spleen is enlarged.", report_evidence=[c.ids["The spleen"], c.ids["The heart"]], organs=["spleen"])
+        assert t["answer"]["report_evidence"] == [c.ids["The spleen"]] and t["answer"]["organs"] == ["spleen"], t["answer"]
+        assert t["dropped"]["unused_sources"] == [c.ids["The heart"]] and [q["id"] for q in t["evidence_quotes"]] == [c.ids["The spleen"]]
         # a term the report rules out, and one it reports
         t = c.ask("what does the pleural effusion mean in simple langiuage and does my report says anything about it?")
         assert "No pleural effusion was detected" in t["answer"]["answer"] and t["prompt"] is None
@@ -196,6 +205,21 @@ def main() -> None:
         t = c.ask("do i have a hernia?", "spleen", answer="I could not find this.", organs=["spleen"])
         assert t["ui_action"]["type"] == "none", t["ui_action"]
         assert c.ask("cheers, very kind of you", "spleen")["answer"]["answer"] == SMALL_TALK_REPLIES["thanks"]
+
+    # cited sentences the answer does not use are dropped: words, sizes, the same finding, "otherwise normal"
+    by_id = {"A1": {"text": "A cyst of about 12mm is seen in the right kidney."},
+             "A2": {"text": "The portal vein is not clearly displayed."},
+             "A3": {"text": "No dilatation is found in the renal pelvis and calices."},
+             "C1": {"text": "Bilateral pleural effusion is seen."}}
+    assert supported_by_answer("Your report says there is a 12mm cyst in your right kidney.", ["A1", "A2"], by_id) == ["A1"]
+    assert supported_by_answer("Your report says there is a cyst in the right kidney; the kidneys are otherwise normal.", ["A1", "A3"], by_id) == ["A1", "A3"]
+    assert supported_by_answer("Your report says there is a pleural effusion on both sides of the lungs.", ["C1", "A2"], by_id) == ["C1"]
+    assert supported_by_answer("I can't tell you what treatment you need.", ["A1", "C1"], by_id) == []
+    # an "In general" sentence is no source; a sentence the answer repeats but did not cite is added
+    assert supported_by_answer("In general, a pleural effusion is fluid around the lungs.", ["C1"], by_id) == []
+    by_id["I1"] = {"text": "Simple cyst of the right kidney, about 12mm."}
+    assert missed_sources("Your report says there is a simple cyst of 12mm in the right kidney.", ["A1"], by_id) == ["I1"]
+    assert missed_sources("Your report says there is fluid around both lungs.", [], by_id) == []
 
     # causes the report does not give
     a = "Your report says the spleen is enlarged. This may be related to an earlier infection."

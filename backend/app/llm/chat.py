@@ -327,6 +327,64 @@ def on_topic(question: str, evidence: list[str], by_id: dict[str, dict]) -> list
     return keep or evidence
 
 
+SKIP_WORDS = set("""about also amount approximately around being both could from large left might right seen several shows side small some than that
+the their there these this those visible were what when where which with without your report says mentions""".split())
+NORMAL_SENTENCE = re.compile(r"\b(?:no|not|without|normal|unremarkable|clear|smooth|regular|unobstructed|symmetrical)\b", re.I)
+NORMAL_ANSWER = re.compile(r"\b(?:normal|no other|otherwise|nothing else|no (?:obvious|abnormal|dilat|enlarg|sign)|not (?:enlarged|dilated)|clear|unremarkable)\b", re.I)
+
+
+def content_words(text: str) -> set[str]:
+    """Words that carry the meaning, cut to 6 letters ("lesions" = "lesion"), and numbers."""
+    toks = re.findall(r"[a-z]+|\d+(?:\.\d+)?", text.lower().replace("×", " x "))
+    return {t if t[0].isdigit() else t[:6] for t in toks if t[0].isdigit() or (len(t) > 3 and t not in SKIP_WORDS)}
+
+
+def report_part(answer: str) -> str:
+    """The answer without its "In general ..." sentences: only the rest can come from the report."""
+    return " ".join(x for x in re.split(r"(?<=[.!?])\s+", answer) if not x.lower().startswith("in general"))
+
+
+def supported_by_answer(answer: str, evidence: list[str], by_id: dict[str, dict]) -> list[str]:
+    """Cited sentences that the answer really uses. MedGemma also cites sentences it says nothing about (a quarter of its
+    citations in a blind check). A sentence stays if the answer shares a quarter of its words, one of its sizes, the same
+    finding in the same body part, or says that body part is otherwise normal when the sentence is a normal one."""
+    answer = report_part(answer)
+    said, said_numbers = content_words(answer), set(re.findall(r"\d+(?:\.\d+)?", answer))
+    said_parts = body_parts(answer)
+    said_findings = {t["key"].lower() for t in find_terms(answer) if t["kind"] == "finding"}
+
+    def used(text: str) -> bool:
+        words = content_words(text)
+        if len(words & said) >= len(words) / 4:
+            return True
+        if (set(re.findall(r"\d+(?:\.\d+)?", text)) - set("12345")) & said_numbers:
+            return True
+        parts = body_parts(text) & said_parts
+        if parts and {t["key"].lower() for t in find_terms(text) if t["kind"] == "finding"} & said_findings:
+            return True
+        return bool(parts) and bool(NORMAL_SENTENCE.search(text)) and bool(NORMAL_ANSWER.search(answer))
+
+    return [i for i in evidence if used(by_id[i]["text"])]
+
+
+def missed_sources(answer: str, evidence: list[str], by_id: dict[str, dict], most: int = 2) -> list[str]:
+    """Report sentences the answer clearly repeats but did not cite (MedGemma often leaves out the impression line it
+    quotes): at least 60 % of their words are in the answer and every body part they name is in the answer too."""
+    answer = report_part(answer)
+    said, said_parts = content_words(answer), body_parts(answer)
+    shown = {by_id[i]["text"].strip().lower() for i in evidence}
+    found = []
+    for i, s in by_id.items():
+        words, parts = content_words(s["text"]), body_parts(s["text"])
+        if i in evidence or s["text"].strip().lower() in shown or len(words) < 4 or not parts or not parts <= said_parts:
+            continue
+        share = len(words & said) / len(words)
+        if share >= 0.6:
+            found.append((share, i))
+            shown.add(s["text"].strip().lower())
+    return [i for _, i in sorted(found, key=lambda x: -x[0])[:most]]
+
+
 def impression_lines(store: SessionStore, sid: str) -> list[dict]:
     """The radiologist's conclusions as sentences with ids I1, I2... ([] if the report has none)."""
     if not store.file_path(sid, "report_impression.json").exists():
@@ -524,22 +582,29 @@ def answer_question(
             name = organs[organ_keys[0]].get("display_name", organ_keys[0]).replace("_", " ").lower()
             ans = ans.model_copy(update={"answer": f"{ans.answer.rstrip()} The viewer shows your whole {name}; the exact spot is not marked."})
 
+    # The sources the patient sees: only sentences the final answer uses. The viewer above still uses all cited sentences.
+    cited = evidence
+    if valid and not fixed and not meaning and not simpler:
+        cited = supported_by_answer(ans.answer, evidence, by_id)
+        cited += missed_sources(ans.answer, cited, by_id)
     prev_region = chat.get("active_region")
     new_region = action.get("organ_key", prev_region)
     turn = {
         "question": question,
         "subject": subject,  # what a later "it" refers to
         "selected_region": selected_region,
-        "answer": {**ans.model_dump(), "report_evidence": evidence, "organs": organ_keys},
+        "answer": {**ans.model_dump(), "report_evidence": cited, "organs": organ_keys},
         "model_raw": raw,
         "valid_json": valid,
         "retrieved_ids": [s["id"] for s in context],
         "used_impression": bool(impression),
         "dropped": {
             "report_evidence": [i for i in ans.report_evidence if i not in by_id],
+            "unused_sources": [i for i in evidence if i not in cited],
+            "added_sources": [i for i in cited if i not in evidence],
             "organs": [k for k in dict.fromkeys(ans.organs) if k not in organ_keys],
         },
-        "evidence_quotes": [{"id": i, "text": by_id[i]["text"]} for i in evidence],
+        "evidence_quotes": [{"id": i, "text": by_id[i]["text"]} for i in cited],
         "ui_action": action,
         "show_request": show,
         "guessed_causes_removed": guessed,
