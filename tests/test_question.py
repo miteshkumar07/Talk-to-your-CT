@@ -178,6 +178,19 @@ def main() -> None:
         c.ask("what is wrong with my kidney?", answer=med, organs=["kidney_right"])
         t2 = c.ask("i dont understand, can you say it in simpler words", answer=med)
         assert "In general" in t2["answer"]["answer"], t2["answer"]
+        # "more simply" also asks for a rewrite, and the rewrite keeps "In general" for general meanings
+        c.new()
+        c.ask("how is my spleen?", answer="The spleen is bigger than usual.")
+        t3 = c.ask("Can you say that more simply?")
+        assert "ANSWER TO REWRITE" in t3["prompt"] and "Never turn a general meaning into" in t3["prompt"], t3["prompt"]
+        # a reassuring word makes the model try again, unless the report itself uses it ("likely benign")
+        c.new()
+        assert c.ask("what about my kidney?", answer="Your report says the kidney cyst is benign.")["banned_phrases_first_attempt"] == ["benign"]
+        imp = c.store.read_json("s", "report_impression.json")
+        c.store.write_json("s", "report_impression.json", {**imp, "abdomen": ["Cyst in the right kidney, likely benign."]})
+        c.new()
+        assert c.ask("what about my kidney?", answer="Your report says the kidney cyst is likely benign.")["banned_phrases_first_attempt"] == []
+        c.store.write_json("s", "report_impression.json", imp)
         c.new()
         # nothing found: the viewer stays
         t = c.ask("do i have a hernia?", "spleen", answer="I could not find this.", organs=["spleen"])

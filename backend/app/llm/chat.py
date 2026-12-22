@@ -424,7 +424,8 @@ def answer_question(
                                          asks_cause=bool(ask.ASKS_CAUSE.search(question)) and not ask.REPORT_CAUSE.search(" ".join(x["text"] for x in sentences + impression)))
         ans, stats = engine.generate_json(prompt, ChatAnswer)
         # Safety rule 2: one regeneration with the used phrases forbidden; the first attempt is logged.
-        banned_first = find_banned_phrases(ans.answer) if ans else []
+        report_words = " ".join(x["text"] for x in sentences + impression)
+        banned_first = [p for p in find_banned_phrases(ans.answer) if p not in find_banned_phrases(report_words)] if ans else []
         if banned_first:
             ans2, stats2 = engine.generate_json(
                 prompt + f"\n\nDo not use these words: {', '.join(banned_first)}.", ChatAnswer)
@@ -442,7 +443,8 @@ def answer_question(
                 plain = " ".join(re.split(r"(?<=\.)\s+", d)[0] for d in definitions[:3])
                 ans = ans.model_copy(update={"answer": f"{simpler} {plain}"})
         if simpler and ans:
-            ans = ans.model_copy(update={"report_evidence": last["answer"]["report_evidence"], "organs": last["answer"]["organs"]})
+            ans = ans.model_copy(update={"report_evidence": last["answer"]["report_evidence"], "organs": last["answer"]["organs"],
+                                         "general_knowledge_used": bool(last["answer"].get("general_knowledge_used")) or ans.general_knowledge_used})
 
     valid = ans is not None and bool(ans.answer.strip())
     if not valid:

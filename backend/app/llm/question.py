@@ -144,7 +144,7 @@ def meaning_reply(terms: list[dict], sentences: list[dict], define: bool = True)
 
 # "Say that again, simpler": needs the last answer, not a new look at the whole report.
 REPHRASE = re.compile(
-    r"\b(?:simpl\w*|easier|plain(?:er)?)\b.{0,20}\b(?:words?|language|terms|english|way)\b|\b(?:simpler|rephrase|reword)\b|\bsay (?:it|that) again\b"
+    r"\b(?:simpl\w*|easier|plain(?:er)?)\b.{0,20}\b(?:words?|language|terms|english|way)\b|\b(?:simpler|rephrase|reword)\b|\bsay (?:it|that) again\b|\bmore (?:simply|plainly|easily)\b"
     r"|\b(?:do not|don'?t|did not|didn'?t|can'?t) (?:understand|get (?:it|that|this))\b|\btoo (?:complicated|difficult|medical)\b", re.I)
 
 

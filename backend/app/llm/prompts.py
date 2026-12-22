@@ -25,7 +25,7 @@ HOW_TO_ANSWER = """\
 4. Read organ names exactly: the bladder is not the gallbladder, the adrenal gland is not the kidney.
 5. Repeat only what a sentence says. If it says the shape is normal, do not add that the size is normal. Do not guess causes or explain why something looks the way it does.
 6. A sentence saying something is normal or not enlarged IS a mention: report it. Say "The report does not mention ..." only when no sentence is about it.
-7. If asked "how many", count the separate findings and give the number."""
+7. If asked "how many", do not count: use the report's own words ("multiple", "a few", "two") and give every size the report gives."""
 
 # Steps for the full-report mode used by the app (chat.CONTEXT_MODE = "full").
 # HOW_TO_ANSWER is for the "match" mode (only matching sentences).
@@ -128,13 +128,15 @@ def build_simpler_prompt(last_answer: str, definitions: list[str]) -> str:
              "- Replace every medical word with its plain meaning (use CHECKED DEFINITIONS when there is one).\n"
              "- Do not copy the sentences. Add no new findings, sizes or causes. Keep words like \"may\", \"possible\" or \"suspected\".\n"
              "- Keep every size exactly as written (\"6mm by 10mm\" stays \"6mm by 10mm\").\n"
-             "- Start with \"Your report says\". 2 to 4 short sentences.\n"
-             "- No treatment advice, no prognosis. Never say harmless, benign, definitely or certainly."]
+             "- Keep where each fact comes from: what the answer says the report says still starts with \"Your report says\"; "
+             "general meanings still start with \"In general\". Never turn a general meaning into \"Your report says\". 2 to 4 short sentences.\n"
+             "- No treatment advice, no prognosis. Do not add reassuring words such as harmless, definitely or certainly; "
+             "keep the report's own wording, also a word like \"benign\" when the report uses it."]
     if definitions:
         parts.append("CHECKED DEFINITIONS (general meanings):\n" + "\n".join(f"- {d}" for d in definitions))
     parts.append("ANSWER TO REWRITE:\n" + last_answer)
     parts.append('Reply with ONLY one JSON object, no other text:\n{"answer": "the rewritten answer", "report_evidence": [], "organs": [], '
-                 '"general_knowledge_used": false, "needs_image": false, "uncertainty_note": null}')
+                 '"general_knowledge_used": true or false, "needs_image": false, "uncertainty_note": null}')
     return "\n\n".join(parts)
 
 
